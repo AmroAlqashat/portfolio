@@ -134,9 +134,28 @@
   </div>
 </dialog>
 
+<!-- Command line popup (":"), like noice.nvim -->
+<div id="cmd" hidden class="fixed inset-0 z-40 bg-brand-950/50 backdrop-blur-[2px]">
+  <div class="mx-auto mt-[20vh] w-[min(600px,92vw)]">
+    <div class="win rounded-lg border border-[#9ecbe8]/60 bg-brand-950 shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
+      <span class="win-title font-mono text-xs text-[#9ecbe8]" data-text="ui.cmd.title"></span>
+      <label class="flex items-center gap-2 px-4 pb-3 pt-4 font-mono text-[15px]">
+        <span class="font-bold text-[#9ecbe8]" aria-hidden="true">:</span>
+        <input id="cmd-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-controls="cmd-list" aria-expanded="true"
+               class="min-w-0 flex-1 bg-transparent text-white caret-[#9ecbe8] outline-none placeholder:text-brand-600" aria-label="Command">
+      </label>
+    </div>
+    <ul id="cmd-list" role="listbox" aria-label="Commands" class="mt-2 max-h-[45vh] overflow-auto rounded-lg border border-brand-700 bg-brand-900/95 py-1 font-mono text-[13px] shadow-xl"></ul>
+  </div>
+</div>
+
+<!-- message line, like Neovim's messages above the status line -->
+<p id="msg" aria-live="polite" class="pointer-events-none fixed bottom-9 left-3 z-30 rounded border border-brand-700 bg-brand-950/95 px-3 py-1.5 font-mono text-xs opacity-0 transition duration-150"></p>
+
 <!-- Status line -->
 <footer class="fixed inset-x-0 bottom-0 z-20 flex h-7 items-stretch bg-brand-900 font-mono text-xs border-t border-brand-800">
   <span id="mode" class="flex items-center bg-brand-500 px-3 font-bold text-brand-950" data-text="ui.status.mode"></span>
+  <button type="button" id="cmd-btn" class="flex items-center bg-[#9ecbe8] px-3 font-bold text-brand-950 sm:hidden" aria-label="Open command line" data-text="ui.cmd.button"></button>
   <span class="hidden sm:flex items-center bg-brand-700 px-3 text-white" data-text="ui.status.branch"></span>
   <span id="file" class="flex items-center px-3 text-brand-200 truncate"></span>
   <span class="ml-auto hidden md:flex items-center px-3 text-brand-400" data-text="ui.status.hint"></span>
@@ -383,11 +402,84 @@
     }, 1600);
   });
 
+
+  // --- command line (":"): commands come from data.js, plus ":e <project>" for each project
+  const cmdBox = $('cmd'), cmdInput = $('cmd-input'), cmdList = $('cmd-list');
+  const say = (text, tone) => {
+    const m = $('msg');
+    m.textContent = text;
+    m.style.color = tone === 'error' ? '#f3a1a1' : tone === 'ok' ? '#9be07a' : '#c8d5e2';
+    m.style.opacity = '1';
+    clearTimeout(say.t); say.t = setTimeout(() => { m.style.opacity = '0'; }, 2600);
+  };
+  const allCommands = () => [
+    ...DATA.commands,
+    ...projects.map(p => ({ name: 'e ' + p.file, desc: (UI.cmd.openProject || 'open') + ' ' + p.title.split(' · ')[0], run: 'project:' + p.file })),
+  ];
+  let cmdMatches = [], cmdSel = 0;
+  const cmdFilter = () => {
+    const q = cmdInput.value.trim().toLowerCase();
+    const list = allCommands();
+    cmdMatches = !q ? list : [
+      ...list.filter(c => c.name.startsWith(q)),
+      ...list.filter(c => !c.name.startsWith(q) && (c.name.includes(q) || (q.length >= 3 && c.desc.toLowerCase().includes(q)))),
+    ];
+    cmdSel = Math.min(cmdSel, Math.max(0, cmdMatches.length - 1));
+    cmdList.innerHTML = cmdMatches.length ? cmdMatches.map((c, i) => `
+      <li><button type="button" role="option" aria-selected="${i === cmdSel}" data-cmd="${i}" tabindex="-1"
+        class="flex w-full items-baseline gap-4 px-4 py-1.5 text-left ${i === cmdSel ? 'bg-brand-700 text-white' : 'text-brand-200 hover:bg-brand-800'}">
+        <span class="w-40 shrink-0"><span class="text-brand-500">:</span>${esc(c.name)}</span>
+        <span class="min-w-0 truncate font-sans text-[13px] ${i === cmdSel ? 'text-brand-100' : 'text-brand-400'}">${esc(c.desc)}</span>
+      </button></li>`).join('')
+      : `<li class="px-4 py-1.5 text-brand-500">${esc(UI.cmd.noMatch)}</li>`;
+    cmdList.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+  };
+  const cmdOpen = () => {
+    if (viewer.open) return;
+    cmdBox.hidden = false; cmdInput.value = ''; cmdSel = 0; cmdFilter();
+    cmdInput.focus();
+    $('mode').textContent = UI.cmd.mode;
+  };
+  const cmdClose = () => { cmdBox.hidden = true; $('mode').textContent = UI.status.mode; };
+  const cmdRun = c => {
+    cmdClose();
+    const [kind, arg] = c.run.split(/:(.*)/s);
+    if (kind === 'link') window.open(DATA.profile.links[arg] ?? arg, '_blank', 'noopener');
+    else if (kind === 'goto') document.getElementById(arg)?.scrollIntoView({ behavior: 'smooth' });
+    else if (kind === 'copy') navigator.clipboard.writeText(DATA.contact.email).then(() => say(UI.contact.copied + ' · ' + DATA.contact.email, 'ok'), () => say(UI.contact.failed, 'error'));
+    else if (kind === 'project') {
+      const i = projects.findIndex(p => p.file === arg); if (i < 0) return;
+      sel = i; shot = 0; render(); $('projects').scrollIntoView({ behavior: 'smooth' });
+    }
+    else if (kind === 'say') say(arg);
+  };
+  const cmdExec = () => {
+    const q = cmdInput.value.trim().toLowerCase();
+    const exact = allCommands().find(c => c.name === q);
+    const pick = exact ?? (q ? cmdMatches[cmdSel] : null);
+    if (pick && (exact || cmdMatches.length)) cmdRun(pick);
+    else if (q) { cmdClose(); say(UI.cmd.unknown + q, 'error'); }
+    else cmdClose();
+  };
+  cmdInput.addEventListener('input', () => { cmdSel = 0; cmdFilter(); });
+  cmdInput.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); cmdClose(); }
+    else if (e.key === 'Enter') { e.preventDefault(); cmdExec(); }
+    else if (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey)) { e.preventDefault(); cmdSel = (cmdSel + 1) % Math.max(1, cmdMatches.length); cmdFilter(); }
+    else if (e.key === 'ArrowUp' || (e.key === 'Tab' && e.shiftKey)) { e.preventDefault(); cmdSel = (cmdSel - 1 + cmdMatches.length) % Math.max(1, cmdMatches.length); cmdFilter(); }
+    else if (e.key === 'Backspace' && !cmdInput.value) { e.preventDefault(); cmdClose(); }
+  });
+  cmdList.addEventListener('mousedown', e => e.preventDefault());   // keep focus in the input
+  cmdList.addEventListener('click', e => { const b = e.target.closest('[data-cmd]'); if (b) cmdRun(cmdMatches[+b.dataset.cmd]); });
+  cmdBox.addEventListener('mousedown', e => { if (e.target === cmdBox) cmdClose(); });
+  $('cmd-btn').addEventListener('click', cmdOpen);
+
   // --- vim keys
   let lastG = 0;
   addEventListener('keydown', e => {
-    if (e.metaKey || e.ctrlKey || e.altKey || viewer.open || e.target.closest('input, textarea')) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || viewer.open || !cmdBox.hidden || e.target.closest('input, textarea')) return;
     const k = e.key;
+    if (k === ':') { e.preventDefault(); cmdOpen(); return; }
     if (k === 'j') scrollBy({ top: 90 });
     else if (k === 'k') scrollBy({ top: -90 });
     else if (k === 'G') scrollTo({ top: document.documentElement.scrollHeight });

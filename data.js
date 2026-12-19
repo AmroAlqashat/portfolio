@@ -139,8 +139,30 @@ export class TermsController {
     contact: { name: 'contact', ext: '' },
   },
 
+  // the ":" command line. run: link:<profile.links key or url> · goto:<section id> · copy:email · say:<message>
+  // (":e <project file>" is added automatically for every project)
+  commands: [
+    { name: 'cv', desc: 'open my CV', run: 'link:cv' },
+    { name: 'github', desc: 'open my GitHub', run: 'link:github' },
+    { name: 'linkedin', desc: 'open my LinkedIn', run: 'link:linkedin' },
+    { name: 'email', desc: 'copy my email', run: 'copy:email' },
+    { name: 'home', desc: 'go to home.md', run: 'goto:home' },
+    { name: 'education', desc: 'go to education', run: 'goto:education' },
+    { name: 'experience', desc: 'go to experience', run: 'goto:experience' },
+    { name: 'projects', desc: 'go to projects', run: 'goto:projects' },
+    { name: 'contact', desc: 'go to contact', run: 'goto:contact' },
+  ],
+
   // every fixed label on the page
   ui: {
+    cmd: {
+      title: 'Cmdline',
+      button: ':',
+      mode: 'COMMAND',
+      noMatch: 'no matching command',
+      unknown: 'E492: Not an editor command: ',
+      openProject: 'open',
+    },
     buttons: { cv: ':cv', github: ':github', linkedin: ':linkedin', email: ':email' },
     education: { gpa: 'GPA', timeline: 'undotree', languages: 'languages' },
     experience: { harpoon: '⚓ harpoon' },
@@ -176,7 +198,7 @@ export class TermsController {
     status: {
       mode: 'NORMAL',
       branch: 'main',
-      hint: 'j/k scroll · 1–4 buffers · gg/G',
+      hint: 'j/k scroll · 1–4 buffers · gg/G · : cmd',
       clockLabel: 'amman',
       top: 'Top',
       bottom: 'Bot',
