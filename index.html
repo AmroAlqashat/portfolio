@@ -27,6 +27,10 @@
       --color-brand-950: #1a2530;
     }
     html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+    /* nothing may scroll the page sideways (hidden for older Safari, clip where supported) */
+    html, body { overflow-x: hidden; overflow-x: clip; }
+    /* no double-tap zoom on phones (pinch zoom still works), and taps respond right away */
+    html, body, * { touch-action: manipulation; }
     ::selection { background: var(--color-brand-500); color: white; }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--color-brand-300); outline-offset: 2px; }
     /* floating-window title sitting on the border, like nvim's float titles */
@@ -42,8 +46,8 @@
 <body class="bg-brand-950 text-brand-100 font-sans antialiased">
 
 <!-- Blurred NestJS code behind everything (filled by the script) -->
-<div aria-hidden="true" class="fixed inset-0 -z-10 overflow-hidden">
-  <pre id="bg" class="absolute -inset-4 pl-6 pt-4 font-mono text-[13px] leading-8 text-brand-500 opacity-60 select-none whitespace-pre"></pre>
+<div aria-hidden="true" class="fixed inset-0 -z-10 overflow-hidden [contain:strict]">
+  <pre id="bg" class="absolute inset-0 overflow-hidden pl-6 pt-4 font-mono text-[13px] leading-8 text-brand-500 opacity-60 select-none whitespace-pre"></pre>
   <div class="absolute inset-0 bg-brand-950/55"></div>
 </div>
 
@@ -56,7 +60,7 @@
   <span class="ml-auto hidden sm:flex items-center px-4 text-brand-500" data-text="site.domain"></span>
 </nav>
 
-<main class="mx-auto max-w-5xl px-5 pt-24 pb-28 space-y-14">
+<main class="mx-auto max-w-5xl overflow-x-hidden overflow-x-clip px-4 sm:px-5 pt-24 pb-28 space-y-14">
 
   <!-- home.md -->
   <section id="home" data-sec="home.md" class="win rounded-lg border border-brand-600 bg-brand-950/85 backdrop-blur-sm">
@@ -98,14 +102,14 @@
   </section>
 
   <!-- contact: command line -->
-  <section id="contact" data-sec="contact" class="win rounded-lg border border-brand-600 bg-brand-900/90 backdrop-blur-sm p-6 sm:p-8">
+  <section id="contact" data-sec="contact" class="win rounded-lg border border-brand-600 bg-brand-900/90 backdrop-blur-sm p-4 min-[400px]:p-6 sm:p-8">
     <span class="win-title font-mono text-xs text-brand-300" data-text="@contact"></span>
     <p id="contact-line" class="text-lg text-white"></p>
-    <div class="mt-4 flex flex-wrap items-center gap-3">
-      <p class="w-full sm:w-auto sm:flex-1 min-w-0 rounded bg-brand-950 px-4 py-3 font-mono text-sm sm:text-base text-white"><span class="text-brand-500">:</span><span data-text="ui.contact.command"></span> <wbr><a id="contact-email" class="-my-2 inline-block py-2 whitespace-nowrap underline decoration-brand-500 underline-offset-4 hover:decoration-white"></a></p>
-      <span class="group relative inline-flex">
-        <button type="button" id="copy" aria-label="Copy email" class="rounded bg-brand-500 px-4 py-3 font-mono text-sm font-medium text-brand-950 hover:bg-brand-400" data-text="ui.contact.yank"></button>
-        <span id="copy-tip" role="tooltip" class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded border border-brand-600 bg-brand-950 px-2 py-1 font-mono text-[11px] text-brand-200 opacity-0 shadow-lg transition duration-100 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100" data-text="ui.contact.tip"></span>
+    <div class="mt-4 flex items-center gap-1.5 min-[400px]:gap-2 sm:gap-3">
+      <p class="min-w-0 flex-1 rounded bg-brand-950 px-2.5 py-3 font-mono text-[12px] text-white min-[400px]:px-3 min-[400px]:text-[13px] sm:px-4 sm:text-base"><span class="hidden sm:inline"><span class="text-brand-500">:</span><span data-text="ui.contact.command"></span> </span><a id="contact-email" class="-my-2 inline-block max-w-full truncate py-2 align-bottom underline decoration-brand-500 underline-offset-4 hover:decoration-white"></a></p>
+      <span class="group relative inline-flex shrink-0">
+        <button type="button" id="copy" aria-label="Copy email" class="rounded bg-brand-500 px-2.5 py-3 min-[400px]:px-3 sm:px-4 font-mono text-sm font-medium text-brand-950 hover:bg-brand-400" data-text="ui.contact.yank"></button>
+        <span id="copy-tip" role="tooltip" class="pointer-events-none absolute bottom-full right-0 mb-2 translate-y-1 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 whitespace-nowrap rounded border border-brand-600 bg-brand-950 px-2 py-1 font-mono text-[11px] text-brand-200 opacity-0 shadow-lg transition duration-100 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100" data-text="ui.contact.tip"></span>
       </span>
     </div>
   </section>
@@ -139,10 +143,10 @@
   <div class="mx-auto mt-[20vh] w-[min(600px,92vw)]">
     <div class="win rounded-lg border border-[#9ecbe8]/60 bg-brand-950 shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
       <span class="win-title font-mono text-xs text-[#9ecbe8]" data-text="ui.cmd.title"></span>
-      <label class="flex items-center gap-2 px-4 pb-3 pt-4 font-mono text-[15px]">
+      <label class="flex items-center gap-2 px-4 pb-3 pt-4 font-mono text-base">
         <span class="font-bold text-[#9ecbe8]" aria-hidden="true">:</span>
         <input id="cmd-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-controls="cmd-list" aria-expanded="true"
-               class="min-w-0 flex-1 bg-transparent text-white caret-[#9ecbe8] outline-none placeholder:text-brand-600" aria-label="Command">
+               class="min-w-0 flex-1 bg-transparent text-[16px] text-white caret-[#9ecbe8] outline-none placeholder:text-brand-600" aria-label="Command">
       </label>
     </div>
     <ul id="cmd-list" role="listbox" aria-label="Commands" class="mt-2 max-h-[45vh] overflow-auto rounded-lg border border-brand-700 bg-brand-900/95 py-1 font-mono text-[13px] shadow-xl"></ul>
@@ -157,7 +161,7 @@
   <span id="mode" class="flex items-center bg-brand-500 px-3 font-bold text-white" data-text="ui.status.mode"></span>
   <button type="button" id="cmd-btn" class="flex min-w-11 items-center justify-center bg-[#9ecbe8] px-3 text-base font-bold text-brand-950 sm:hidden" aria-label="Open command line" data-text="ui.cmd.button"></button>
   <span class="hidden sm:flex items-center bg-brand-700 px-3 text-white" data-text="ui.status.branch"></span>
-  <span id="file" class="flex items-center px-3 text-brand-200 truncate"></span>
+  <span id="file" class="min-w-0 flex-1 items-center truncate px-3 leading-10 text-brand-200 sm:flex sm:leading-normal"></span>
   <span class="ml-auto hidden md:flex items-center px-3 text-brand-400" data-text="ui.status.hint"></span>
   <span class="hidden sm:flex items-center bg-brand-800 px-3 text-brand-200"><span data-text="ui.status.clockLabel"></span> <span id="clock" class="ml-1.5"></span></span>
   <span id="pos" class="flex items-center bg-brand-500 px-3 font-bold text-white"></span>
@@ -206,15 +210,20 @@
   const linkify = html => html.replace(/\[([^\]]+)\]\(#([^)]+)\)/g, (m, label, file) =>
     `<button type="button" data-goto-file="${file}" class="-my-1.5 py-1.5 underline decoration-brand-500 underline-offset-4 hover:decoration-white">${label}</button>`);
   const NVIM = '<span class="nvim inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[#9ecbe8]/40 bg-[#9ecbe8]/10 px-2 py-[0.1em] align-[0.05em] font-mono text-[0.85em] leading-snug font-medium text-[#b9dcf0]"><span class="text-[#9ecbe8]/70" aria-hidden="true">❯</span>Neovim<span class="cursor ml-px inline-block h-[0.9em] w-[0.42em] bg-[#b9dcf0]/80" aria-hidden="true"></span></span>';
-  const linkBtn = (href, label, primary) => `<a href="${esc(href)}" ${href.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer" '}class="rounded px-4 py-2 ${primary ? 'bg-brand-500 font-medium text-brand-950 hover:bg-brand-400' : 'border border-brand-600 text-white hover:border-brand-400'}">${label}</a>`;
+  // the blinking cursor stays on the same line as the last word of the name
+  const nameWithCursor = name => {
+    const words = esc(name).split(' '), last = words.pop();
+    return (words.length ? words.join(' ') + ' ' : '') + `<span class="whitespace-nowrap">${last}<span class="cursor ml-1 inline-block h-[0.9em] w-[0.45em] translate-y-[0.1em] bg-brand-400" aria-hidden="true"></span></span>`;
+  };
+  const linkBtn = (href, label, primary) => `<a href="${esc(href)}" ${href.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer" '}class="rounded px-4 py-2 text-center ${primary ? 'bg-brand-500 font-medium text-brand-950 hover:bg-brand-400' : 'border border-brand-600 text-white hover:border-brand-400'}">${label}</a>`;
   const chips = list => list.map(t => `<li class="rounded bg-brand-800 px-2 py-1 text-brand-100">${esc(t)}</li>`).join('');
 
   { const pr = DATA.profile, L = pr.links;
     $('home-body').innerHTML = `
         <p class="font-mono text-sm text-brand-400"># ${esc(pr.role)} · ${esc(pr.location)}</p>
-        <h1 class="mt-4 text-5xl sm:text-6xl font-semibold tracking-tight text-white">${esc(pr.name)}<span class="cursor ml-1 inline-block h-[0.9em] w-[0.45em] translate-y-[0.1em] bg-brand-400" aria-hidden="true"></span></h1>
+        <h1 class="mt-4 text-5xl sm:text-6xl font-semibold tracking-tight text-white">${nameWithCursor(pr.name)}</h1>
         <p class="mt-6 max-w-2xl text-lg leading-relaxed text-brand-200">${linkify(esc(pr.bio)).replace('{neovim}', NVIM)}</p>
-        <div class="mt-8 flex flex-wrap gap-3 font-mono text-sm">
+        <div class="mt-8 grid grid-cols-2 gap-3 font-mono text-sm sm:flex sm:flex-wrap">
           ${L.cv ? linkBtn(L.cv, UI.buttons.cv, true) : ''}${L.github ? linkBtn(L.github, UI.buttons.github) : ''}${L.linkedin ? linkBtn(L.linkedin, UI.buttons.linkedin) : ''}${linkBtn('#contact', UI.buttons.email)}
         </div>`;
     document.title = DATA.site.title;
@@ -479,6 +488,22 @@
     const r = $('projects').getBoundingClientRect();
     return r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5;
   };
+
+  // iPhone Safari can still zoom on a quick double tap: cancel the zoom, keep the second tap
+  let lastTap = 0, startX = 0, startY = 0;
+  document.addEventListener('touchstart', e => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const t = e.changedTouches[0];
+    if (Math.abs(t.clientX - startX) > 10 || Math.abs(t.clientY - startY) > 10) { lastTap = 0; return; }   // a swipe, not a tap
+    const now = Date.now();
+    if (now - lastTap < 350 && e.touches.length === 0 && e.changedTouches.length === 1) {
+      e.preventDefault();
+      const target = e.target.closest('button, a, [role="option"], input');
+      if (target && target.tagName !== 'INPUT') target.click();
+      else if (target) target.focus();
+    }
+    lastTap = now;
+  }, { passive: false });
 
   // --- vim keys
   let lastG = 0;
