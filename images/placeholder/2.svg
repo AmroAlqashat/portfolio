@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#263544"/>
+  <rect x="0" y="0" width="1600" height="56" fill="#1a2530"/>
+  <circle cx="40" cy="28" r="9" fill="#455f78"/><circle cx="72" cy="28" r="9" fill="#455f78"/><circle cx="104" cy="28" r="9" fill="#455f78"/>
+  <rect x="80" y="130" width="560" height="36" rx="6" fill="#374c60"/>
+  <rect x="80" y="200" width="1440" height="18" rx="4" fill="#374c60" opacity=".6"/>
+  <rect x="80" y="236" width="1200" height="18" rx="4" fill="#374c60" opacity=".6"/>
+  <rect x="80" y="320" width="680" height="560" rx="10" fill="#1a2530"/>
+  <rect x="840" y="320" width="680" height="560" rx="10" fill="#1a2530"/>
+  <text x="800" y="620" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="44" fill="#8aa4bd">screenshot 2 · replace me</text>
+</svg>

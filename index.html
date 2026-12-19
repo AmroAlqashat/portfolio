@@ -87,10 +87,10 @@
     <div class="grid md:grid-cols-[300px_1fr]">
       <div class="border-b md:border-b-0 md:border-r border-brand-800 p-4">
         <p class="flex items-center gap-2 rounded border border-brand-700 px-3 py-2 font-mono text-sm text-brand-300"><span class="text-brand-500">&gt;</span> projects<span class="cursor inline-block h-4 w-2 bg-brand-400" aria-hidden="true"></span></p>
-        <ul id="picker" role="listbox" aria-label="Projects" class="mt-3 space-y-1 font-mono text-sm"></ul>
-        <p class="mt-4 hidden md:block font-mono text-[11px] text-brand-500">↑/↓ or click to preview</p>
+        <ul id="picker" role="listbox" aria-label="Projects" class="mt-3 space-y-1 font-mono text-[13px]"></ul>
+        <p class="mt-4 font-mono text-[11px] text-brand-500"><span class="text-[#e0b062]">[+]</span> in progress · <span class="text-[#9be07a]">✓</span> finished · <span class="rounded bg-[#9ecbe8]/15 px-1 text-[#9ecbe8]">prod</span> production<span class="hidden md:inline"><br>↑/↓ or click to preview</span></p>
       </div>
-      <div id="preview" class="p-6 sm:p-8" aria-live="polite"></div>
+      <div id="preview" class="min-w-0 p-6 sm:p-8" aria-live="polite"></div>
     </div>
   </section>
 
@@ -101,10 +101,25 @@
       <p class="font-mono text-xs text-brand-400">Apr 2025 → Oct 2025</p>
       <h2 class="mt-2 text-xl font-semibold text-white">Backend Intern</h2>
       <p class="text-brand-300">CarGenie</p>
-      <ul class="mt-4 space-y-2 text-brand-200">
-        <li class="flex gap-3"><span class="font-mono text-brand-500">-</span>Built a geospatial API in NestJS with Tile38.</li>
-        <li class="flex gap-3"><span class="font-mono text-brand-500">-</span>Worked on predictive analytics features.</li>
-      </ul>
+      <div class="mt-5">
+        <p class="flex flex-wrap items-baseline gap-x-2 font-mono text-xs text-brand-500"><span class="text-[#e0b062]">⚓ harpoon</span><span class="text-brand-700">·</span>what I worked on</p>
+        <ol class="mt-4 space-y-4 border-l-2 border-brand-700 pl-4 font-mono text-[14px]">
+          <li class="flex gap-3">
+            <span class="w-3 shrink-0 text-right font-bold text-[#e0b062]">1</span>
+            <div class="min-w-0">
+              <p><span class="text-brand-400">cargenie/</span><span class="font-semibold text-[#9ecbe8]">geospatial-api</span></p>
+              <p class="mt-1 font-sans text-[15px] leading-7 text-[#d6e2ec]">Built a geospatial API in NestJS with Tile38.</p>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-3 shrink-0 text-right font-bold text-[#e0b062]">2</span>
+            <div class="min-w-0">
+              <p><span class="text-brand-400">cargenie/</span><span class="font-semibold text-[#9ecbe8]">predictive-analytics</span></p>
+              <p class="mt-1 font-sans text-[15px] leading-7 text-[#d6e2ec]">Worked on predictive analytics features.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <!-- education.ts -->
@@ -129,6 +144,20 @@
     </div>
   </section>
 </main>
+
+<!-- Full-size screenshot viewer, styled as a floating window -->
+<dialog id="viewer" aria-labelledby="v-title" class="m-auto w-[min(1200px,94vw)] max-h-[94vh] overflow-visible bg-transparent p-0 text-brand-100 backdrop:bg-brand-950/85 backdrop:backdrop-blur-sm">
+  <div class="win rounded-lg border border-brand-500 bg-brand-950">
+    <span id="v-title" class="win-title font-mono text-xs text-brand-200"></span>
+    <img id="v-img" src="" alt="" class="block max-h-[78vh] w-full rounded-t-lg object-contain">
+    <div class="flex items-center gap-2 border-t border-brand-800 px-3 py-2 font-mono text-xs">
+      <button type="button" id="v-prev" class="rounded border border-brand-700 px-2.5 py-1 hover:border-brand-400" aria-label="Previous screenshot">h ←</button>
+      <button type="button" id="v-next" class="rounded border border-brand-700 px-2.5 py-1 hover:border-brand-400" aria-label="Next screenshot">l →</button>
+      <span id="v-cap" class="truncate px-2 text-brand-300"></span>
+      <button type="button" id="v-close" class="ml-auto rounded bg-brand-500 px-2.5 py-1 font-medium text-brand-950 hover:bg-brand-400">:q</button>
+    </div>
+  </div>
+</dialog>
 
 <!-- Status line -->
 <footer class="fixed inset-x-0 bottom-0 z-20 flex h-7 items-stretch bg-brand-900 font-mono text-xs border-t border-brand-800">
@@ -209,40 +238,100 @@ async nearby(@Query() q: NearbyDto) {
 
   // --- Telescope-style project picker
   const projects = [
-    { file: 'qcms.ts', title: 'Quran institution system', year: '2026', role: 'Team', text: 'Manages students, staff and permissions for a Quran teaching institution. Fully server-rendered, with session-based auth and roles and permissions stored as data, so access can change without a deploy.', steps: ['Picked the stack', 'Roles & permissions', 'JWT → sessions'], stack: ['NestJS', 'Handlebars', 'HTMX', 'PostgreSQL', 'Prisma'], code: 'https://github.com/AmroAlqashat/qcms' },
-    { file: 'research-assistant.py', title: 'Research assistant', year: '2026', role: 'Team', text: 'A chatbot that runs a local model and calls a tool to search Scopus, then answers from the papers it finds. No paid API.', steps: ['3B model', 'Qwen3.5 9B', 'Scopus tool', 'Indexing (next)'], stack: ['Qwen3.5 9B', 'LM Studio', 'Scopus API'] },
-    { file: 'geo-api.ts', title: 'Geospatial API · CarGenie', year: '2025', role: 'Intern', text: 'The location side of CarGenie\'s API: what is near a point or inside an area. Built in NestJS with Tile38 as the spatial store.', steps: ['Geo endpoints', 'Tile38 queries', 'Predictive analytics'], stack: ['NestJS', 'TypeScript', 'Tile38'] },
-    { file: 'marketplace.dart', title: 'Simple Marketplace', year: '2026', role: 'Team of 3', text: 'A Flutter marketplace app with separate flows for customers and business owners. Built for a university course.', steps: ['Planned the roles', 'Built the app', 'Supabase (next)'], stack: ['Flutter', 'Dart'] },
+    { file: 'qcms.ts', prod: true, status: 'wip', shots: [{ src: 'images/qcms/permissions.webp', alt: 'QCMS role editor: each action on a resource is ticked and given a scope, here assigned classes' }, { src: 'images/qcms/form-builder.webp', alt: 'QCMS form builder: drag-and-drop field palette next to an activity registration form' }, { src: 'images/qcms/activities.webp', alt: 'QCMS activities list with scope, halaqa, date and participant count' }], title: 'QCMS · Quran Center Management System', year: '2026', role: 'Team of 3', text: 'An Arabic-first, server-side rendered (SSR) web app built with Handlebars and HTMX. It replaces the paper registers of a Quran memorization center: students and guardians, terms, halaqas (classes), activities and attendance, all in one place. There are no fixed roles: every permission is given on its own and limited to where it applies, so a teacher can manage their own halaqas without seeing anyone else\'s.', highlights: [['Dynamic permissions', 'Every permission is a (resource, action, scope), like (halaqas, read, assigned classes). They live in the database, not the code, so roles and access change without a redeploy. All 73 protected routes declare the (resource, action) they need and are checked before they run.'], ['Dynamic forms', 'Admins build their own registration forms in a drag-and-drop builder. Answers are validated again on the server.'], ['Session & session versioning', 'Logins are server-side sessions stored in PostgreSQL. At sign-in the session copies the account\'s version number (`v0` → `v1` → `v2`…), and every signed-in request compares the two: `same → used`, `different → destroyed`. A password or email change, a reset, or deactivating or deleting the account raises it, signing out every other device.'], ['Full audit trail', '29 kinds of events, from a staff invite to a role change or an archived term, are recorded with who did it, what it affected and whether it worked.'], ['Secure accounts', 'Staff join by invitation and confirm with email codes that are hashed, compared in constant time and locked after 5 tries.']], stack: ['NestJS', 'Handlebars', 'HTMX', 'Form.io', 'PostgreSQL', 'Prisma'], code: 'https://github.com/AmroAlqashat/qcms' },
+    { file: 'slotly.ts', prod: false, status: 'done', shots: [{ src: 'images/placeholder/1.svg', alt: 'Screenshot 1' }, { src: 'images/placeholder/2.svg', alt: 'Screenshot 2' }, { src: 'images/placeholder/3.svg', alt: 'Screenshot 3' }], title: 'Slotly · appointment booking', year: '2026', role: 'Solo', text: 'A full-stack booking app: a NestJS and Prisma REST API with a Next.js client. Businesses list their services with a duration and price and set their weekly hours; customers search businesses, pick a free slot and book it, and the business confirms and completes it.', highlights: [['No double booking', 'Free slots come from the business\'s hours minus its pending and confirmed bookings, in Amman time. Booking checks the slot again inside a `Serializable` transaction, so two customers clicking the same time at once can\'t both get it.'], ['JWT in httpOnly cookies', 'A short-lived JWT access token and a refresh token, both in `httpOnly` cookies that page scripts can\'t read. The refresh cookie is only sent to `/auth` routes.'], ['Refresh-token rotation', 'The refresh token is a random 32-byte value stored only as a `SHA-256` hash. Every refresh issues a new pair and replaces the hash, so an old token stops working, and logout erases it.']], stack: ['NestJS', 'Next.js', 'Prisma', 'PostgreSQL'], code: 'https://github.com/AmroAlqashat/Appointment-system' },
+    { file: 'rag-research.py', prod: true, status: 'wip', shots: [], title: 'RAG research', year: '2026', role: 'Team of 3', text: 'A research assistant that runs a local model and calls a tool to search Scopus, then answers from the papers it finds.', highlights: [['Runs locally', 'Qwen3.5 9B in LM Studio. No paid API.'], ['Scopus as a tool', 'The model calls an MCP tool to search Scopus instead of answering from memory.'], ['Abstract fallback', 'When Scopus won\'t give an abstract, or a paper has no DOI, it finds the paper on OpenAlex by DOI or title.'], ['Tested without tools', 'Same model, same question: with tools, 3 of 3 cited papers were real and 6 of 6 numbers matched the abstracts. Without tools, 0 of 3 papers existed.']], stack: ['Python', 'Qwen3.5 9B', 'LM Studio', 'MCP', 'Scopus API'] },
+    { file: 'weather.js', prod: false, status: 'done', shots: [], title: 'Weather web app', year: '2024', role: 'Solo', text: 'Search any city for its current temperature, humidity and conditions.', highlights: [['Two ways to log in', 'Email and password hashed with bcrypt, or Google sign-in, using Passport and sessions.'], ['Favorite cities', 'Each user\'s favorite cities are saved in PostgreSQL.'], ['Live weather', 'Current conditions come from the OpenWeatherMap API.']], stack: ['Express', 'EJS', 'PostgreSQL', 'Passport'], code: 'https://github.com/AmroAlqashat/Weather-Web-App' },
   ];
+  // highlights in the style of lazy.nvim's "Loaded" list
+  const flatLabel = (main, rest) => `<p class="flex flex-wrap items-baseline gap-x-2 font-mono text-xs text-brand-500"><span class="text-brand-300">${main}</span>${rest ? `<span class="text-brand-700">·</span>${rest}` : ''}</p>`;
+  // "(a, b, c)" in a description is shown as a code tuple
+  const chip = t => `<code class="whitespace-nowrap rounded border border-brand-700/70 bg-brand-900/60 px-1 font-mono text-[13px] text-brand-200">${t}</code>`;
+  const tuples = html => html.replace(/\(([^()]*,[^()]*)\)/g, (m, x) => chip(`(${x})`)).replace(/`([^`]+)`/g, (m, x) => chip(x));
+  // glassy bubble that appears behind an element while that element is hovered
+  const bubble = 'relative isolate before:absolute before:-z-10 before:rounded-xl before:bg-white/[0.05] before:backdrop-blur-md before:ring-1 before:ring-white/10 before:shadow-[0_8px_30px_rgba(0,0,0,0.2)] before:opacity-0 before:scale-[0.96] before:transition before:duration-100 before:ease-out hover:before:opacity-100 hover:before:scale-100';
+  const hlLoaded = p => `<section class="mt-7" aria-label="Highlights">
+        ${flatLabel('<span class="rounded bg-[#9ecbe8]/15 px-1.5 text-[#9ecbe8]">lazy.nvim</span>', `<span class="text-brand-300">core features</span> <span class="text-brand-700">·</span> Loaded <span class="text-[#9be07a]">${p.highlights.length}/${p.highlights.length}</span>`)}
+        <ul class="mt-4 space-y-5 border-l-2 border-[#9be07a]/30 pl-4 font-mono text-[14px]">${p.highlights.map(([t, d]) => `
+          <li>
+            <p class="${bubble} group/title w-fit before:-inset-x-2.5 before:-inset-y-1"><span class="inline-block text-[#9be07a] transition-transform duration-100 group-hover/title:scale-125" aria-hidden="true">●</span> <span class="font-semibold text-[#9ecbe8]">${esc(t)}</span></p>
+            <p class="${bubble} mt-2 ml-4 max-w-[62ch] font-sans text-[15px] leading-7 text-[#d6e2ec] before:-inset-x-3 before:-inset-y-1">${tuples(esc(d))}</p></li>`).join('')}
+        </ul>
+      </section>`;
   const picker = $('picker'), preview = $('preview');
-  let sel = 0;
+  let sel = 0, shot = 0;
   const render = () => {
     picker.innerHTML = projects.map((p, i) => `
       <li><button type="button" role="option" aria-selected="${i === sel}" data-i="${i}"
-        class="flex w-full items-center justify-between gap-3 rounded px-3 py-2 text-left ${i === sel ? 'bg-brand-700 text-white' : 'text-brand-200 hover:bg-brand-900'}">
-        <span><span class="${i === sel ? 'text-brand-300' : 'text-brand-600'}">${i === sel ? '❯' : ' '}</span> ${esc(p.file)}</span>
-        <span class="text-[11px] ${i === sel ? 'text-brand-200' : 'text-brand-500'}">${p.year}</span>
+        class="flex w-full items-center justify-between gap-2 rounded px-2.5 py-2 text-left ${i === sel ? 'bg-brand-700 text-white' : 'text-brand-200 hover:bg-brand-900'}">
+        <span class="min-w-0 whitespace-nowrap"><span class="inline-block w-[2ch] ${i === sel ? 'text-brand-300' : 'text-brand-600'}" aria-hidden="true">${i === sel ? '❯' : ''}</span>${esc(p.file)}${p.status === 'wip' ? ' <span class="text-[#e0b062]" title="in progress">[+]</span>' : ' <span class="text-[#9be07a]" title="finished">✓</span>'}</span>
+        <span class="flex shrink-0 items-center gap-1.5 text-[11px] ${i === sel ? 'text-brand-200' : 'text-brand-500'}">${p.prod ? '<span class="rounded bg-[#9ecbe8]/15 px-1 text-[10px] text-[#9ecbe8]" title="production">prod</span>' : ''}${p.year}</span>
       </button></li>`).join('');
     const p = projects[sel];
+    const parts = {
+      desc: `<p class="mt-3 max-w-xl leading-relaxed text-brand-200">${esc(p.text)}</p>`,
+      gal: p.shots && p.shots.length ? `
+      <figure class="mt-6">
+        <button type="button" data-open class="group block w-full overflow-hidden rounded border border-brand-700 bg-brand-900 aspect-[16/10] hover:border-brand-400" aria-label="Open screenshot ${shot + 1} of ${p.shots.length} full size">
+          <img src="${esc(p.shots[shot].src)}" alt="${esc(p.shots[shot].alt)}" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]">
+        </button>
+        ${p.shots.length > 1 ? `<div class="mt-2 flex items-end gap-2">${p.shots.map((sh, i) => `
+          <button type="button" data-shot="${i}" aria-label="Show screenshot ${i + 1}" aria-pressed="${i === shot}"
+            class="h-10 w-16 sm:h-12 sm:w-20 shrink-0 overflow-hidden rounded border ${i === shot ? 'border-brand-300' : 'border-brand-800 opacity-60 hover:opacity-100'}">
+            <img src="${esc(sh.src)}" alt="" loading="lazy" class="h-full w-full object-cover object-top"></button>`).join('')}
+          <span class="ml-auto shrink-0 whitespace-nowrap font-mono text-[11px] text-brand-500">${shot + 1}/${p.shots.length}<span class="hidden sm:inline"> · click to enlarge</span></span></div>` : ''}
+      </figure>` : '',
+      hl: hlLoaded(p),
+    };
     preview.innerHTML = `
-      <p class="font-mono text-xs text-brand-400">${esc(p.file)} · ${esc(p.role)} · ${p.year}</p>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <p class="font-mono text-xs text-brand-400">${esc(p.file)} · ${esc(p.role)} · ${p.year}</p>
+        ${p.status === 'wip'
+          ? '<span class="inline-flex items-center gap-1.5 rounded border border-[#e0b062]/50 bg-[#e0b062]/10 px-2 py-0.5 font-mono text-[11px] text-[#e0b062]"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-[#e0b062]" aria-hidden="true"></span>in progress</span>'
+          : '<span class="inline-flex items-center gap-1.5 rounded border border-[#57a143]/50 bg-[#57a143]/10 px-2 py-0.5 font-mono text-[11px] text-[#9be07a]"><span aria-hidden="true">✓</span>finished</span>'}
+        ${p.prod
+          ? '<span class="inline-flex items-center gap-1.5 rounded border border-[#9ecbe8]/50 bg-[#9ecbe8]/10 px-2 py-0.5 font-mono text-[11px] text-[#9ecbe8]" title="Built to be used for real"><span aria-hidden="true">▲</span>production</span>'
+          : '<span class="inline-flex items-center gap-1.5 rounded border border-brand-600 px-2 py-0.5 font-mono text-[11px] text-brand-300" title="Built to learn and practice"><span aria-hidden="true">◇</span>personal project</span>'}
+      </div>
       <h3 class="mt-2 text-2xl font-semibold text-white">${esc(p.title)}</h3>
-      <p class="mt-4 max-w-xl leading-relaxed text-brand-200">${esc(p.text)}</p>
-      <ol class="mt-6 flex flex-wrap items-center gap-2 font-mono text-xs">
-        ${p.steps.map((s, i) => `<li class="flex items-center gap-2">${i > 0 ? '<span aria-hidden="true" class="text-brand-600">→</span>' : ''}<span class="flex items-center gap-2 rounded border border-brand-700 px-2.5 py-1.5 text-brand-100"><span class="text-brand-500">${i + 1}</span>${esc(s)}</span></li>`).join('')}
-      </ol>
+      ${parts.desc}${parts.hl}${parts.gal}
       <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-brand-800 pt-5">
         <ul class="flex flex-wrap gap-2 font-mono text-xs">${p.stack.map(s => `<li class="rounded bg-brand-800 px-2 py-1 text-brand-100">${esc(s)}</li>`).join('')}</ul>
         ${p.code ? `<a href="${p.code}" class="font-mono text-sm text-white underline decoration-brand-500 underline-offset-4 hover:decoration-white">:view code</a>` : ''}
       </div>`;
   };
-  picker.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { sel = +b.dataset.i; render(); picker.querySelector(`[data-i="${sel}"]`).focus(); } });
+  picker.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { sel = +b.dataset.i; shot = 0; render(); picker.querySelector(`[data-i="${sel}"]`).focus(); } });
   picker.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault(); e.stopPropagation();
       sel = (sel + (e.key === 'ArrowDown' ? 1 : projects.length - 1)) % projects.length;
+      shot = 0;
       render(); picker.querySelector(`[data-i="${sel}"]`).focus();
     }
+  });
+  const viewer = $('viewer'), vImg = $('v-img');
+  const showShot = () => {
+    const p = projects[sel], sh = p.shots[shot];
+    vImg.src = sh.src; vImg.alt = sh.alt;
+    $('v-title').textContent = `${p.file} · ${shot + 1}/${p.shots.length}`;
+    $('v-cap').textContent = sh.alt;
+  };
+  const step = d => { const n = projects[sel].shots.length; shot = (shot + d + n) % n; showShot(); render(); };
+  preview.addEventListener('click', e => {
+    const t = e.target.closest('[data-shot]');
+    if (t) { shot = +t.dataset.shot; render(); preview.querySelector(`[data-shot="${shot}"]`).focus(); return; }
+    if (e.target.closest('[data-open]')) { showShot(); viewer.showModal(); }
+  });
+  $('v-prev').addEventListener('click', () => step(-1));
+  $('v-next').addEventListener('click', () => step(1));
+  $('v-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'l' || e.key === 'ArrowRight') step(1);
+    else if (e.key === 'h' || e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'q') viewer.close();
+    else return;
+    e.preventDefault();
   });
   render();
 
@@ -278,7 +367,7 @@ async nearby(@Query() q: NearbyDto) {
   // --- vim keys
   let lastG = 0;
   addEventListener('keydown', e => {
-    if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea')) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || viewer.open || e.target.closest('input, textarea')) return;
     const k = e.key;
     if (k === 'j') scrollBy({ top: 90 });
     else if (k === 'k') scrollBy({ top: -90 });
