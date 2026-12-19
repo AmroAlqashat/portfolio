@@ -48,11 +48,11 @@
 </div>
 
 <!-- Tab line: sections as open buffers -->
-<nav aria-label="Sections" class="fixed inset-x-0 top-0 z-20 flex h-10 items-stretch overflow-x-auto bg-brand-900 font-mono text-[12px] sm:text-[13px] border-b border-brand-800">
-  <a href="#home"       data-buf class="buf flex shrink-0 items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">1</span> <span><span data-text="sections.home.name"></span><span class="hidden sm:inline" data-text="sections.home.ext"></span></span></a>
-  <a href="#education"  data-buf class="buf flex shrink-0 items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">2</span> <span><span data-text="sections.education.name"></span><span class="hidden sm:inline" data-text="sections.education.ext"></span></span></a>
-  <a href="#experience" data-buf class="buf flex shrink-0 items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">3</span> <span><span data-text="sections.experience.name"></span><span class="hidden sm:inline" data-text="sections.experience.ext"></span></span></a>
-  <a href="#projects"   data-buf class="buf flex shrink-0 items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">4</span> <span><span data-text="sections.projects.name"></span><span class="hidden sm:inline" data-text="sections.projects.ext"></span></span></a>
+<nav aria-label="Sections" class="fixed inset-x-0 top-0 z-20 flex h-10 items-stretch overflow-x-auto bg-brand-900 font-mono text-[11px] min-[360px]:text-[12px] sm:text-[13px] border-b border-brand-800">
+  <a href="#home"       data-buf class="buf flex shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 px-2 min-[360px]:px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">1</span> <span><span data-text="sections.home.name"></span><span class="hidden sm:inline" data-text="sections.home.ext"></span></span></a>
+  <a href="#education"  data-buf class="buf flex shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 px-2 min-[360px]:px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">2</span> <span><span data-text="sections.education.name"></span><span class="hidden sm:inline" data-text="sections.education.ext"></span></span></a>
+  <a href="#experience" data-buf class="buf flex shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 px-2 min-[360px]:px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">3</span> <span><span data-text="sections.experience.name"></span><span class="hidden sm:inline" data-text="sections.experience.ext"></span></span></a>
+  <a href="#projects"   data-buf class="buf flex shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 px-2 min-[360px]:px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">4</span> <span><span data-text="sections.projects.name"></span><span class="hidden sm:inline" data-text="sections.projects.ext"></span></span></a>
   <span class="ml-auto hidden sm:flex items-center px-4 text-brand-500" data-text="site.domain"></span>
 </nav>
 
@@ -102,7 +102,7 @@
     <span class="win-title font-mono text-xs text-brand-300" data-text="@contact"></span>
     <p id="contact-line" class="text-lg text-white"></p>
     <div class="mt-4 flex flex-wrap items-center gap-3">
-      <p class="w-full sm:w-auto sm:flex-1 min-w-0 rounded bg-brand-950 px-4 py-3 font-mono text-sm sm:text-base text-white"><span class="text-brand-500">:</span><span data-text="ui.contact.command"></span> <wbr><a id="contact-email" class="whitespace-nowrap underline decoration-brand-500 underline-offset-4 hover:decoration-white"></a></p>
+      <p class="w-full sm:w-auto sm:flex-1 min-w-0 rounded bg-brand-950 px-4 py-3 font-mono text-sm sm:text-base text-white"><span class="text-brand-500">:</span><span data-text="ui.contact.command"></span> <wbr><a id="contact-email" class="-my-2 inline-block py-2 whitespace-nowrap underline decoration-brand-500 underline-offset-4 hover:decoration-white"></a></p>
       <span class="group relative inline-flex">
         <button type="button" id="copy" aria-label="Copy email" class="rounded bg-brand-500 px-4 py-3 font-mono text-sm font-medium text-brand-950 hover:bg-brand-400" data-text="ui.contact.yank"></button>
         <span id="copy-tip" role="tooltip" class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded border border-brand-600 bg-brand-950 px-2 py-1 font-mono text-[11px] text-brand-200 opacity-0 shadow-lg transition duration-100 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100" data-text="ui.contact.tip"></span>
@@ -118,16 +118,16 @@
     <img id="v-img" src="" alt="" class="block max-h-[78vh] w-full rounded-t-lg object-contain">
     <div class="flex items-center gap-2 border-t border-brand-800 px-3 py-2 font-mono text-xs">
       <span class="group relative inline-flex">
-        <button type="button" id="v-prev" class="rounded border border-brand-700 px-2.5 py-1 hover:border-brand-400" aria-label="Previous screenshot" data-text="ui.viewer.prev"></button>
+        <button type="button" id="v-prev" class="whitespace-nowrap rounded border border-brand-700 px-2.5 py-1 hover:border-brand-400" aria-label="Previous screenshot" data-text="ui.viewer.prev"></button>
         <span role="tooltip" class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded border border-brand-600 bg-brand-950 px-2 py-1 font-mono text-[11px] text-brand-200 opacity-0 shadow-lg transition duration-100 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100" data-text="ui.viewer.prevHint"></span>
       </span>
       <span class="group relative inline-flex">
-        <button type="button" id="v-next" class="rounded border border-brand-700 px-2.5 py-1 hover:border-brand-400" aria-label="Next screenshot" data-text="ui.viewer.next"></button>
+        <button type="button" id="v-next" class="whitespace-nowrap rounded border border-brand-700 px-2.5 py-1 hover:border-brand-400" aria-label="Next screenshot" data-text="ui.viewer.next"></button>
         <span role="tooltip" class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded border border-brand-600 bg-brand-950 px-2 py-1 font-mono text-[11px] text-brand-200 opacity-0 shadow-lg transition duration-100 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100" data-text="ui.viewer.nextHint"></span>
       </span>
       <span id="v-cap" class="truncate px-2 text-brand-300"></span>
       <span class="group relative inline-flex ml-auto">
-        <button type="button" id="v-close" class="rounded bg-brand-500 px-2.5 py-1 font-medium text-brand-950 hover:bg-brand-400" data-text="ui.viewer.close"></button>
+        <button type="button" id="v-close" class="whitespace-nowrap rounded bg-brand-500 px-2.5 py-1 font-medium text-brand-950 hover:bg-brand-400" data-text="ui.viewer.close"></button>
         <span role="tooltip" class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded border border-brand-600 bg-brand-950 px-2 py-1 font-mono text-[11px] text-brand-200 opacity-0 shadow-lg transition duration-100 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100" data-text="ui.viewer.closeHint"></span>
       </span>
     </div>
@@ -150,17 +150,17 @@
 </div>
 
 <!-- message line, like Neovim's messages above the status line -->
-<p id="msg" aria-live="polite" class="pointer-events-none fixed bottom-9 left-3 z-30 rounded border border-brand-700 bg-brand-950/95 px-3 py-1.5 font-mono text-xs opacity-0 transition duration-150"></p>
+<p id="msg" aria-live="polite" class="pointer-events-none fixed bottom-12 sm:bottom-9 left-3 z-30 rounded border border-brand-700 bg-brand-950/95 px-3 py-1.5 font-mono text-xs opacity-0 transition duration-150"></p>
 
 <!-- Status line -->
-<footer class="fixed inset-x-0 bottom-0 z-20 flex h-7 items-stretch bg-brand-900 font-mono text-xs border-t border-brand-800">
-  <span id="mode" class="flex items-center bg-brand-500 px-3 font-bold text-brand-950" data-text="ui.status.mode"></span>
-  <button type="button" id="cmd-btn" class="flex items-center bg-[#9ecbe8] px-3 font-bold text-brand-950 sm:hidden" aria-label="Open command line" data-text="ui.cmd.button"></button>
+<footer class="fixed inset-x-0 bottom-0 z-20 flex h-10 sm:h-7 items-stretch bg-brand-900 font-mono text-xs border-t border-brand-800">
+  <span id="mode" class="flex items-center bg-brand-500 px-3 font-bold text-white" data-text="ui.status.mode"></span>
+  <button type="button" id="cmd-btn" class="flex min-w-11 items-center justify-center bg-[#9ecbe8] px-3 text-base font-bold text-brand-950 sm:hidden" aria-label="Open command line" data-text="ui.cmd.button"></button>
   <span class="hidden sm:flex items-center bg-brand-700 px-3 text-white" data-text="ui.status.branch"></span>
   <span id="file" class="flex items-center px-3 text-brand-200 truncate"></span>
   <span class="ml-auto hidden md:flex items-center px-3 text-brand-400" data-text="ui.status.hint"></span>
   <span class="hidden sm:flex items-center bg-brand-800 px-3 text-brand-200"><span data-text="ui.status.clockLabel"></span> <span id="clock" class="ml-1.5"></span></span>
-  <span id="pos" class="flex items-center bg-brand-500 px-3 font-bold text-brand-950"></span>
+  <span id="pos" class="flex items-center bg-brand-500 px-3 font-bold text-white"></span>
 </footer>
 
 <script src="data.js"></script>
@@ -204,7 +204,7 @@
 
   // ---- sections built from data.js
   const linkify = html => html.replace(/\[([^\]]+)\]\(#([^)]+)\)/g, (m, label, file) =>
-    `<button type="button" data-goto-file="${file}" class="underline decoration-brand-500 underline-offset-4 hover:decoration-white">${label}</button>`);
+    `<button type="button" data-goto-file="${file}" class="-my-1.5 py-1.5 underline decoration-brand-500 underline-offset-4 hover:decoration-white">${label}</button>`);
   const NVIM = '<span class="nvim inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[#9ecbe8]/40 bg-[#9ecbe8]/10 px-2 py-[0.1em] align-[0.05em] font-mono text-[0.85em] leading-snug font-medium text-[#b9dcf0]"><span class="text-[#9ecbe8]/70" aria-hidden="true">❯</span>Neovim<span class="cursor ml-px inline-block h-[0.9em] w-[0.42em] bg-[#b9dcf0]/80" aria-hidden="true"></span></span>';
   const linkBtn = (href, label, primary) => `<a href="${esc(href)}" ${href.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer" '}class="rounded px-4 py-2 ${primary ? 'bg-brand-500 font-medium text-brand-950 hover:bg-brand-400' : 'border border-brand-600 text-white hover:border-brand-400'}">${label}</a>`;
   const chips = list => list.map(t => `<li class="rounded bg-brand-800 px-2 py-1 text-brand-100">${esc(t)}</li>`).join('');
@@ -267,7 +267,7 @@
   // highlights in the style of lazy.nvim's "Loaded" list
   const flatLabel = (main, rest) => `<p class="flex flex-wrap items-baseline gap-x-2 font-mono text-xs text-brand-500"><span class="text-brand-300">${main}</span>${rest ? `<span class="text-brand-700">·</span>${rest}` : ''}</p>`;
   // "(a, b, c)" in a description is shown as a code tuple
-  const chip = t => `<code class="whitespace-nowrap rounded border border-brand-700/70 bg-brand-900/60 px-1 font-mono text-[13px] text-brand-200">${t}</code>`;
+  const chip = t => `<code class="box-decoration-clone [overflow-wrap:anywhere] sm:whitespace-nowrap rounded border border-brand-700/70 bg-brand-900/60 px-1 font-mono text-[13px] text-brand-200">${t}</code>`;
   const tuples = html => html.replace(/\(([^()]*,[^()]*)\)/g, (m, x) => chip(`(${x})`)).replace(/`([^`]+)`/g, (m, x) => chip(x));
   // glassy bubble that appears behind an element while that element is hovered
   const bubble = 'relative isolate before:absolute before:-z-10 before:rounded-xl before:bg-white/[0.05] before:backdrop-blur-md before:ring-1 before:ring-white/10 before:shadow-[0_8px_30px_rgba(0,0,0,0.2)] before:opacity-0 before:scale-[0.96] before:transition before:duration-100 before:ease-out hover:before:opacity-100 hover:before:scale-100';
@@ -286,7 +286,7 @@
       <li><button type="button" role="option" aria-selected="${i === sel}" data-i="${i}"
         class="flex w-full items-center justify-between gap-2 rounded px-2.5 py-2 text-left ${i === sel ? 'bg-brand-700 text-white' : 'text-brand-200 hover:bg-brand-900'}">
         <span class="min-w-0 whitespace-nowrap"><span class="inline-block w-[2ch] ${i === sel ? 'text-brand-300' : 'text-brand-600'}" aria-hidden="true">${i === sel ? '❯' : ''}</span>${esc(p.file)}${p.status === 'wip' ? ` <span class="text-[#e0b062]" title="${esc(UI.projects.wip)}">[+]</span>` : ` <span class="text-[#9be07a]" title="${esc(UI.projects.done)}">✓</span>`}</span>
-        <span class="flex shrink-0 items-center gap-1.5 text-[11px] ${i === sel ? 'text-brand-200' : 'text-brand-500'}">${p.prod ? `<span class="rounded bg-[#9ecbe8]/15 px-1 text-[10px] text-[#9ecbe8]" title="${esc(UI.projects.prod)}">${esc(UI.projects.prodTag)}</span>` : ''}${p.year}</span>
+        <span class="flex shrink-0 items-center gap-1.5 text-[11px] ${i === sel ? 'text-brand-200' : 'text-brand-500'}">${p.prod ? `<span class="rounded bg-[#9ecbe8]/15 px-1 text-[11px] text-[#9ecbe8]" title="${esc(UI.projects.prod)}">${esc(UI.projects.prodTag)}</span>` : ''}${p.year}</span>
       </button></li>`).join('');
     const p = projects[sel];
     const parts = {
@@ -318,7 +318,7 @@
       ${parts.desc}${parts.hl}${parts.gal}
       <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-brand-800 pt-5">
         <ul class="flex flex-wrap gap-2 font-mono text-xs">${p.stack.map(s => `<li class="rounded bg-brand-800 px-2 py-1 text-brand-100">${esc(s)}</li>`).join('')}</ul>
-        ${p.code ? `<a href="${p.code}" target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-white underline decoration-brand-500 underline-offset-4 hover:decoration-white">${esc(UI.projects.viewCode)}</a>` : ''}
+        ${p.code ? `<a href="${p.code}" target="_blank" rel="noopener noreferrer" class="-my-2 inline-block py-2 font-mono text-sm text-white underline decoration-brand-500 underline-offset-4 hover:decoration-white">${esc(UI.projects.viewCode)}</a>` : ''}
       </div>`;
   };
   picker.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { sel = +b.dataset.i; shot = 0; render(); picker.querySelector(`[data-i="${sel}"]`).focus(); } });
@@ -427,8 +427,8 @@
     cmdSel = Math.min(cmdSel, Math.max(0, cmdMatches.length - 1));
     cmdList.innerHTML = cmdMatches.length ? cmdMatches.map((c, i) => `
       <li><button type="button" role="option" aria-selected="${i === cmdSel}" data-cmd="${i}" tabindex="-1"
-        class="flex w-full items-baseline gap-4 px-4 py-1.5 text-left ${i === cmdSel ? 'bg-brand-700 text-white' : 'text-brand-200 hover:bg-brand-800'}">
-        <span class="w-40 shrink-0"><span class="text-brand-500">:</span>${esc(c.name)}</span>
+        class="flex w-full items-baseline gap-3 px-3 py-2 text-left sm:gap-4 sm:px-4 sm:py-1.5 ${i === cmdSel ? 'bg-brand-700 text-white' : 'text-brand-200 hover:bg-brand-800'}">
+        <span class="shrink-0 sm:w-40"><span class="text-brand-500">:</span>${esc(c.name)}</span>
         <span class="min-w-0 truncate font-sans text-[13px] ${i === cmdSel ? 'text-brand-100' : 'text-brand-400'}">${esc(c.desc)}</span>
       </button></li>`).join('')
       : `<li class="px-4 py-1.5 text-brand-500">${esc(UI.cmd.noMatch)}</li>`;
@@ -474,12 +474,24 @@
   cmdBox.addEventListener('mousedown', e => { if (e.target === cmdBox) cmdClose(); });
   $('cmd-btn').addEventListener('click', cmdOpen);
 
+  // ↑/↓ switch projects while the Projects section fills most of the screen
+  const projectsOnScreen = () => {
+    const r = $('projects').getBoundingClientRect();
+    return r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5;
+  };
+
   // --- vim keys
   let lastG = 0;
   addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey || viewer.open || !cmdBox.hidden || e.target.closest('input, textarea')) return;
     const k = e.key;
     if (k === ':') { e.preventDefault(); cmdOpen(); return; }
+    if ((k === 'ArrowDown' || k === 'ArrowUp') && projectsOnScreen()) {
+      e.preventDefault();
+      sel = (sel + (k === 'ArrowDown' ? 1 : projects.length - 1)) % projects.length;
+      shot = 0; render();
+      return;
+    }
     if (k === 'j') scrollBy({ top: 90 });
     else if (k === 'k') scrollBy({ top: -90 });
     else if (k === 'G') scrollTo({ top: document.documentElement.scrollHeight });
