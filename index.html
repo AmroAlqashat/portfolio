@@ -69,12 +69,12 @@
         <p class="font-mono text-sm text-brand-400"># software engineer · amman, jordan</p>
         <h1 class="mt-4 text-5xl sm:text-6xl font-semibold tracking-tight text-white">Amro Alqashat<span class="cursor ml-1 inline-block h-[0.9em] w-[0.45em] translate-y-[0.1em] bg-brand-400" aria-hidden="true"></span></h1>
         <p class="mt-6 max-w-2xl text-lg leading-relaxed text-brand-200">
-          Final-year computer science student in Amman, mostly building backends with NestJS. At CarGenie I built a geospatial API with Tile38. For QCMS, a Quran center management system, I made a server-rendered app where roles and permissions live in the database, so they can change without a deploy. I've also built a research chatbot that runs on a local model. At home I run Arch Linux and write code in <span class="nvim whitespace-nowrap rounded border border-[#57a143]/60 bg-[#57a143]/15 px-1.5 py-0.5 font-mono text-[0.9em] font-medium text-[#9be07a]"><span class="text-[#57a143]" aria-hidden="true">❯ </span>Neovim<span class="cursor ml-0.5 inline-block h-[0.85em] w-[0.45em] translate-y-[0.1em] bg-[#9be07a]" aria-hidden="true"></span></span> (this whole site is themed after it).
+          Final-year computer science student in Amman, mostly building backends with NestJS. At CarGenie I built a geospatial API with Tile38. For QCMS, a Quran center management system, I made a server-rendered app where roles and permissions live in the database, so they can change without a deploy. I've also built a research chatbot that runs on a local model. At home I run Arch Linux and write code in <span class="nvim inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[#9ecbe8]/40 bg-[#9ecbe8]/10 px-2 py-[0.1em] align-[0.05em] font-mono text-[0.85em] leading-snug font-medium text-[#b9dcf0]"><span class="text-[#9ecbe8]/70" aria-hidden="true">❯</span>Neovim<span class="cursor ml-px inline-block h-[0.9em] w-[0.42em] bg-[#b9dcf0]/80" aria-hidden="true"></span></span> (this whole site is themed after it).
         </p>
         <div class="mt-8 flex flex-wrap gap-3 font-mono text-sm">
-          <a href="/cv.pdf" class="rounded bg-brand-500 px-4 py-2 font-medium text-brand-950 hover:bg-brand-400">:cv</a>
-          <a href="https://github.com/AmroAlqashat" class="rounded border border-brand-600 px-4 py-2 text-white hover:border-brand-400">:github</a>
-          <a href="#" class="rounded border border-brand-600 px-4 py-2 text-white hover:border-brand-400">:linkedin</a>
+          <a href="cv.pdf" target="_blank" rel="noopener noreferrer" class="rounded bg-brand-500 px-4 py-2 font-medium text-brand-950 hover:bg-brand-400">:cv</a>
+          <a href="https://github.com/AmroAlqashat" target="_blank" rel="noopener noreferrer" class="rounded border border-brand-600 px-4 py-2 text-white hover:border-brand-400">:github</a>
+          <a href="https://www.linkedin.com/in/amro-alqashat/" target="_blank" rel="noopener noreferrer" class="rounded border border-brand-600 px-4 py-2 text-white hover:border-brand-400">:linkedin</a>
           <a href="#contact" class="rounded border border-brand-600 px-4 py-2 text-white hover:border-brand-400">:email</a>
         </div>
       </div>
@@ -163,11 +163,15 @@
   </section>
 
   <!-- contact: command line -->
-  <section id="contact" data-sec="contact" class="rounded-lg border border-brand-600 bg-brand-900/90 backdrop-blur-sm p-6 sm:p-8">
-    <p class="text-lg text-white">Hiring for a backend role, or have a project in mind?</p>
+  <section id="contact" data-sec="contact" class="win rounded-lg border border-brand-600 bg-brand-900/90 backdrop-blur-sm p-6 sm:p-8">
+    <span class="win-title font-mono text-xs text-brand-300">contact</span>
+    <p class="text-lg text-white">Want to work together? My inbox is open.</p>
     <div class="mt-4 flex flex-wrap items-center gap-3">
-      <p class="w-full sm:w-auto sm:flex-1 min-w-0 rounded bg-brand-950 px-4 py-3 font-mono text-sm sm:text-base text-white"><span class="text-brand-500">:</span>email <wbr><a href="mailto:hello@amroalqashat.dev" class="whitespace-nowrap underline decoration-brand-500 underline-offset-4 hover:decoration-white">hello@amroalqashat.dev</a></p>
-      <button type="button" id="copy" class="rounded bg-brand-500 px-4 py-3 font-mono text-sm font-medium text-brand-950 hover:bg-brand-400">yank</button>
+      <p class="w-full sm:w-auto sm:flex-1 min-w-0 rounded bg-brand-950 px-4 py-3 font-mono text-sm sm:text-base text-white"><span class="text-brand-500">:</span>email <wbr><a href="mailto:amroalqashat05@gmail.com" class="whitespace-nowrap underline decoration-brand-500 underline-offset-4 hover:decoration-white">amroalqashat05@gmail.com</a></p>
+      <span class="group relative inline-flex">
+        <button type="button" id="copy" aria-label="Copy email" class="rounded bg-brand-500 px-4 py-3 font-mono text-sm font-medium text-brand-950 hover:bg-brand-400">yank</button>
+        <span id="copy-tip" role="tooltip" class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded border border-brand-600 bg-brand-950 px-2 py-1 font-mono text-[11px] text-brand-200 opacity-0 shadow-lg transition duration-100 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100">copy email</span>
+      </span>
     </div>
   </section>
 </main>
@@ -367,7 +371,7 @@ export function canAssignScope(
       ${parts.desc}${parts.hl}${parts.gal}
       <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-brand-800 pt-5">
         <ul class="flex flex-wrap gap-2 font-mono text-xs">${p.stack.map(s => `<li class="rounded bg-brand-800 px-2 py-1 text-brand-100">${esc(s)}</li>`).join('')}</ul>
-        ${p.code ? `<a href="${p.code}" class="font-mono text-sm text-white underline decoration-brand-500 underline-offset-4 hover:decoration-white">:view code</a>` : ''}
+        ${p.code ? `<a href="${p.code}" target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-white underline decoration-brand-500 underline-offset-4 hover:decoration-white">:view code</a>` : ''}
       </div>`;
   };
   picker.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { sel = +b.dataset.i; shot = 0; render(); picker.querySelector(`[data-i="${sel}"]`).focus(); } });
@@ -433,11 +437,21 @@ export function canAssignScope(
   const tick = () => { $('clock').textContent = fmt.format(new Date()); }; tick(); setInterval(tick, 30000);
 
   // --- yank email
-  const EMAIL = 'hello@amroalqashat.dev';
+  const EMAIL = 'amroalqashat05@gmail.com';
+  let tipTimer;
   $('copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(EMAIL); $('copy').textContent = 'yanked'; }
-    catch { $('copy').textContent = 'copy failed'; }
-    setTimeout(() => $('copy').textContent = 'yank', 1600);
+    const tip = $('copy-tip');
+    let ok = true;
+    try { await navigator.clipboard.writeText(EMAIL); } catch { ok = false; }
+    $('copy').textContent = ok ? 'yanked' : 'yank';
+    tip.textContent = ok ? '✓ copied' : 'copy failed';
+    tip.style.color = ok ? '#9be07a' : '';
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(() => {
+      $('copy').textContent = 'yank';
+      tip.textContent = 'copy email';
+      tip.style.color = '';
+    }, 1600);
   });
 
   // --- vim keys
