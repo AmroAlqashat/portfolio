@@ -133,13 +133,32 @@
     <!-- education.ts -->
     <section id="education" data-sec="education.ts" class="win rounded-lg border border-brand-600 bg-brand-950/85 backdrop-blur-sm p-6 sm:p-8">
       <span class="win-title font-mono text-xs text-brand-300">education.ts</span>
-      <p class="font-mono text-xs text-brand-400">final year</p>
-      <h2 class="mt-2 text-xl font-semibold text-white">BSc Computer Science</h2>
+      <p class="font-mono text-xs text-brand-400">Oct 2023 → Jul 2027 <span class="text-brand-600">· expected graduation</span></p>
+      <h2 class="mt-2 text-xl font-semibold text-white">B.S. in Computer Science</h2>
       <p class="text-brand-300">Applied Science University, Amman</p>
-      <ul class="mt-4 space-y-2 text-brand-200">
-        <li class="flex gap-3"><span class="font-mono text-brand-500">-</span>Compilers, algorithms, data structures.</li>
-        <li class="flex gap-3"><span class="font-mono text-brand-500">-</span>Assembly language, visual programming.</li>
-      </ul>
+      <p class="mt-1 text-brand-300">GPA <span class="font-mono font-semibold text-white">87.7/100</span> <span class="text-brand-500">(3.5/4.0)</span></p>
+      <div class="mt-5">
+        <p class="flex flex-wrap items-baseline gap-x-2 font-mono text-xs text-brand-500"><span class="text-brand-300">undotree</span><span class="text-brand-700">·</span>four years, newest first</p>
+        <ol class="ml-1.5 mt-4 space-y-5 border-l-2 border-brand-700">
+          <li class="relative pl-5"><span class="absolute -left-[0.4rem] top-1.5 h-3 w-3 rounded-full bg-[#e0b062] ring-4 ring-[#e0b062]/20"></span>
+            <p class="font-mono text-[14px]"><span class="font-semibold" style="color:#9ecbe8">year 4</span> <span class="text-brand-500">· 2026–27</span></p>
+            <div class="mt-1"><p class="font-sans text-[15px] leading-7 text-[#d6e2ec]">Graduation project: <button type="button" data-goto-project="0" class="underline decoration-brand-500 underline-offset-4 hover:decoration-white">QCMS</button>.</p><p class="font-sans text-[15px] leading-7 text-[#d6e2ec]">Finished Slotly and still building the RAG research assistant.</p></div>
+          </li>
+          <li class="relative pl-5"><span class="absolute -left-[0.4rem] top-1.5 h-3 w-3 rounded-full border-2 border-brand-500 bg-brand-950"></span>
+            <p class="font-mono text-[14px]"><span class="font-semibold" style="color:#9ecbe8">year 3</span> <span class="text-brand-500">· 2025–26</span></p>
+            <div class="mt-1"><p class="font-sans text-[15px] leading-7 text-[#d6e2ec]">Finished the CarGenie internship and started QCMS.</p></div>
+          </li>
+          <li class="relative pl-5"><span class="absolute -left-[0.4rem] top-1.5 h-3 w-3 rounded-full border-2 border-brand-500 bg-brand-950"></span>
+            <p class="font-mono text-[14px]"><span class="font-semibold" style="color:#9ecbe8">year 2</span> <span class="text-brand-500">· 2024–25</span></p>
+            <div class="mt-1"><p class="font-sans text-[15px] leading-7 text-[#d6e2ec]">First full-stack apps: the weather app and a blog API. Started at CarGenie in April.</p></div>
+          </li>
+          <li class="relative pl-5"><span class="absolute -left-[0.4rem] top-1.5 h-3 w-3 rounded-full border-2 border-brand-500 bg-brand-950"></span>
+            <p class="font-mono text-[14px]"><span class="font-semibold" style="color:#9ecbe8">year 1</span> <span class="text-brand-500">· 2023–24</span></p>
+            <div class="mt-1"><p class="font-sans text-[15px] leading-7 text-[#d6e2ec]">Started the B.S. in Computer Science and took my first full-stack course, where I learned how a backend works, how to build APIs and how to use a database.</p></div>
+          </li>
+        </ol>
+      </div>
+      <p class="mt-5 font-mono text-[13px]"><span class="text-brand-500">languages</span> <span class="ml-2 text-brand-100">Arabic</span> <span class="text-brand-500">(native)</span> <span class="text-brand-700">·</span> <span class="text-brand-100">English</span> <span class="text-brand-500">(intermediate)</span></p>
     </section>
   </div>
 
@@ -342,6 +361,12 @@ async nearby(@Query() q: NearbyDto) {
     e.preventDefault();
   });
   render();
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-goto-project]'); if (!b) return;
+    sel = +b.dataset.gotoProject; shot = 0; render();
+    document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+  });
 
   // --- status line: current buffer, scroll position, clock
   const secs = [...document.querySelectorAll('[data-sec]')];
