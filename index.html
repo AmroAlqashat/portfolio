@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Amro Alqashat — Software Engineer</title>
+  <title></title>
   <meta name="claude:search" content="A developer portfolio styled like a Neovim session over blurred NestJS code: buffer tabs at the top, floating windows for each section, a Telescope-style project picker with preview, and a status line at the bottom. Vim keys scroll the page. Similar to a terminal or code-editor themed personal site.">
   <meta name="description" content="Amro Alqashat, software engineer in Amman, Jordan.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,40 +43,29 @@
 
 <!-- Blurred NestJS code behind everything (filled by the script) -->
 <div aria-hidden="true" class="fixed inset-0 -z-10 overflow-hidden">
-  <pre id="bg" class="absolute -inset-4 font-mono text-[13px] leading-6 text-brand-500 opacity-80 select-none whitespace-pre"></pre>
+  <pre id="bg" class="absolute -inset-4 pl-6 pt-4 font-mono text-[13px] leading-8 text-brand-500 opacity-60 select-none whitespace-pre"></pre>
   <div class="absolute inset-0 bg-brand-950/55"></div>
 </div>
 
 <!-- Tab line: sections as open buffers -->
 <nav aria-label="Sections" class="fixed inset-x-0 top-0 z-20 flex h-10 items-stretch overflow-x-auto bg-brand-900 font-mono text-[12px] sm:text-[13px] border-b border-brand-800">
-  <a href="#home"       data-buf class="buf flex shrink-0 items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">1</span> <span>home<span class="hidden sm:inline">.md</span></span></a>
-  <a href="#education"  data-buf class="buf flex shrink-0 items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">2</span> <span>education<span class="hidden sm:inline">.ts</span></span></a>
-  <a href="#experience" data-buf class="buf flex shrink-0 items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">3</span> <span>experience<span class="hidden sm:inline">.ts</span></span></a>
-  <a href="#projects"   data-buf class="buf flex shrink-0 items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">4</span> <span>projects<span class="hidden sm:inline">.ts</span></span></a>
-  <span class="ml-auto hidden sm:flex items-center px-4 text-brand-500">amroalqashat.dev</span>
+  <a href="#home"       data-buf class="buf flex shrink-0 items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">1</span> <span><span data-text="sections.home.name"></span><span class="hidden sm:inline" data-text="sections.home.ext"></span></span></a>
+  <a href="#education"  data-buf class="buf flex shrink-0 items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">2</span> <span><span data-text="sections.education.name"></span><span class="hidden sm:inline" data-text="sections.education.ext"></span></span></a>
+  <a href="#experience" data-buf class="buf flex shrink-0 items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">3</span> <span><span data-text="sections.experience.name"></span><span class="hidden sm:inline" data-text="sections.experience.ext"></span></span></a>
+  <a href="#projects"   data-buf class="buf flex shrink-0 items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">4</span> <span><span data-text="sections.projects.name"></span><span class="hidden sm:inline" data-text="sections.projects.ext"></span></span></a>
+  <span class="ml-auto hidden sm:flex items-center px-4 text-brand-500" data-text="site.domain"></span>
 </nav>
 
 <main class="mx-auto max-w-5xl px-5 pt-24 pb-28 space-y-14">
 
   <!-- home.md -->
   <section id="home" data-sec="home.md" class="win rounded-lg border border-brand-600 bg-brand-950/85 backdrop-blur-sm">
-    <span class="win-title font-mono text-xs text-brand-300">home.md</span>
+    <span class="win-title font-mono text-xs text-brand-300" data-text="@home"></span>
     <div class="flex">
-      <ol aria-hidden="true" class="hidden sm:block select-none border-r border-brand-800 py-9 pl-4 pr-3 text-right font-mono text-xs leading-[2.1] text-brand-700">
-        <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li>
+      <ol id="home-gutter" aria-hidden="true" class="hidden sm:block select-none border-r border-brand-800 py-9 pl-4 pr-3 text-right font-mono text-xs leading-[2.1] text-brand-700">
       </ol>
       <div class="flex-1 px-6 py-9 sm:px-10">
-        <p class="font-mono text-sm text-brand-400"># software engineer · amman, jordan</p>
-        <h1 class="mt-4 text-5xl sm:text-6xl font-semibold tracking-tight text-white">Amro Alqashat<span class="cursor ml-1 inline-block h-[0.9em] w-[0.45em] translate-y-[0.1em] bg-brand-400" aria-hidden="true"></span></h1>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-brand-200">
-          Final-year computer science student in Amman, mostly building backends with NestJS. At CarGenie I built a geospatial API with Tile38. For QCMS, a Quran center management system, I made a server-rendered app where roles and permissions live in the database, so they can change without a deploy. I've also built a research chatbot that runs on a local model. At home I run Arch Linux and write code in <span class="nvim inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[#9ecbe8]/40 bg-[#9ecbe8]/10 px-2 py-[0.1em] align-[0.05em] font-mono text-[0.85em] leading-snug font-medium text-[#b9dcf0]"><span class="text-[#9ecbe8]/70" aria-hidden="true">❯</span>Neovim<span class="cursor ml-px inline-block h-[0.9em] w-[0.42em] bg-[#b9dcf0]/80" aria-hidden="true"></span></span> (this whole site is themed after it).
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3 font-mono text-sm">
-          <a href="cv.pdf" target="_blank" rel="noopener noreferrer" class="rounded bg-brand-500 px-4 py-2 font-medium text-brand-950 hover:bg-brand-400">:cv</a>
-          <a href="https://github.com/AmroAlqashat" target="_blank" rel="noopener noreferrer" class="rounded border border-brand-600 px-4 py-2 text-white hover:border-brand-400">:github</a>
-          <a href="https://www.linkedin.com/in/amro-alqashat/" target="_blank" rel="noopener noreferrer" class="rounded border border-brand-600 px-4 py-2 text-white hover:border-brand-400">:linkedin</a>
-          <a href="#contact" class="rounded border border-brand-600 px-4 py-2 text-white hover:border-brand-400">:email</a>
-        </div>
+        <div id="home-body"></div>
       </div>
     </div>
   </section>
@@ -85,78 +74,24 @@
 
   <!-- education.ts -->
   <section id="education" data-sec="education.ts" class="win rounded-lg border border-brand-600 bg-brand-950/85 backdrop-blur-sm p-6 sm:p-8">
-    <span class="win-title font-mono text-xs text-brand-300">education.ts</span>
-    <p class="font-mono text-xs text-brand-400">Oct 2023 → Jul 2027 <span class="text-brand-600">· expected graduation</span></p>
-    <h2 class="mt-2 text-xl font-semibold text-white">B.S. in Computer Science</h2>
-    <p class="text-brand-300">Applied Science University, Amman</p>
-    <p class="mt-1 text-brand-300">GPA <span class="font-mono font-semibold text-white">87.7/100</span> <span class="text-brand-500">(3.5/4.0)</span></p>
-    <div class="mt-5">
-      <p class="flex flex-wrap items-baseline gap-x-2 font-mono text-xs text-brand-500"><span class="text-brand-300">undotree</span><span class="text-brand-700">·</span>four years, newest first</p>
-      <ol class="ml-1.5 mt-4 space-y-5 border-l-2 border-brand-700">
-        <li class="relative pl-5"><span class="absolute -left-[0.4rem] top-1.5 h-3 w-3 rounded-full bg-[#e0b062] ring-4 ring-[#e0b062]/20"></span>
-          <p class="font-mono text-[14px]"><span class="font-semibold" style="color:#9ecbe8">year 4</span> <span class="text-brand-500">· 2026–27</span></p>
-          <div class="mt-1"><p class="font-sans text-[15px] leading-7 text-[#d6e2ec]">Graduation project: <button type="button" data-goto-project="0" class="underline decoration-brand-500 underline-offset-4 hover:decoration-white">QCMS</button>.</p><p class="font-sans text-[15px] leading-7 text-[#d6e2ec]">Finished Slotly and still building the RAG research assistant.</p></div>
-        </li>
-        <li class="relative pl-5"><span class="absolute -left-[0.4rem] top-1.5 h-3 w-3 rounded-full border-2 border-brand-500 bg-brand-950"></span>
-          <p class="font-mono text-[14px]"><span class="font-semibold" style="color:#9ecbe8">year 3</span> <span class="text-brand-500">· 2025–26</span></p>
-          <div class="mt-1"><p class="font-sans text-[15px] leading-7 text-[#d6e2ec]">Finished the CarGenie internship and started QCMS.</p></div>
-        </li>
-        <li class="relative pl-5"><span class="absolute -left-[0.4rem] top-1.5 h-3 w-3 rounded-full border-2 border-brand-500 bg-brand-950"></span>
-          <p class="font-mono text-[14px]"><span class="font-semibold" style="color:#9ecbe8">year 2</span> <span class="text-brand-500">· 2024–25</span></p>
-          <div class="mt-1"><p class="font-sans text-[15px] leading-7 text-[#d6e2ec]">First full-stack apps: the weather app and a blog API. Started at CarGenie in April.</p></div>
-        </li>
-        <li class="relative pl-5"><span class="absolute -left-[0.4rem] top-1.5 h-3 w-3 rounded-full border-2 border-brand-500 bg-brand-950"></span>
-          <p class="font-mono text-[14px]"><span class="font-semibold" style="color:#9ecbe8">year 1</span> <span class="text-brand-500">· 2023–24</span></p>
-          <div class="mt-1"><p class="font-sans text-[15px] leading-7 text-[#d6e2ec]">Started the B.S. in Computer Science and took my first full-stack course, where I learned how a backend works, how to build APIs and how to use a database.</p></div>
-        </li>
-      </ol>
-    </div>
-    <p class="mt-5 font-mono text-[13px]"><span class="text-brand-500">languages</span> <span class="ml-2 text-brand-100">Arabic</span> <span class="text-brand-500">(native)</span> <span class="text-brand-700">·</span> <span class="text-brand-100">English</span> <span class="text-brand-500">(intermediate)</span></p>
+    <span class="win-title font-mono text-xs text-brand-300" data-text="@education"></span>
+    <div id="education-body"></div>
   </section>
 
   <!-- experience.ts -->
   <section id="experience" data-sec="experience.ts" class="win rounded-lg border border-brand-600 bg-brand-950/85 backdrop-blur-sm p-6 sm:p-8">
-    <span class="win-title font-mono text-xs text-brand-300">experience.ts</span>
-    <p class="font-mono text-xs text-brand-400">Apr 2025 → Oct 2025 <span class="text-brand-600">· 6 months</span></p>
-    <h2 class="mt-2 text-xl font-semibold text-white">Software Engineer Intern</h2>
-    <p class="text-brand-300">CarGenie</p>
-    <div class="mt-5">
-      <p class="flex flex-wrap items-baseline gap-x-2 font-mono text-xs text-brand-500"><span class="text-[#e0b062]">⚓ harpoon</span><span class="text-brand-700">·</span>what I worked on</p>
-      <ol class="mt-4 space-y-4 border-l-2 border-brand-700 pl-4 font-mono text-[14px]">
-        <li class="flex gap-3">
-          <span class="w-3 shrink-0 text-right font-bold text-[#e0b062]">1</span>
-          <div class="min-w-0">
-            <p><span class="text-brand-400">cargenie/</span><span class="font-semibold text-[#9ecbe8]">geospatial-api</span></p>
-            <p class="mt-1 max-w-[70ch] font-sans text-[15px] leading-7 text-[#d6e2ec]">When a user drops a pin on the map, my NestJS service uses Tile38 to work out which district, zone and street it lands in and which streets are closest, in real time.</p>
-          </div>
-        </li>
-        <li class="flex gap-3">
-          <span class="w-3 shrink-0 text-right font-bold text-[#e0b062]">2</span>
-          <div class="min-w-0">
-            <p><span class="text-brand-400">cargenie/</span><span class="font-semibold text-[#9ecbe8]">ai-predictions</span></p>
-            <p class="mt-1 max-w-[70ch] font-sans text-[15px] leading-7 text-[#d6e2ec]">Spent a short time on the AI side, cleaning and preparing the data behind a predictive analytics model and writing its first Python code.</p>
-          </div>
-        </li>
-        <li class="flex gap-3">
-          <span class="w-3 shrink-0 text-right font-bold text-[#e0b062]">3</span>
-          <div class="min-w-0">
-            <p><span class="text-brand-400">cargenie/</span><span class="font-semibold text-[#9ecbe8]">backend-fixes</span></p>
-            <p class="mt-1 max-w-[70ch] font-sans text-[15px] leading-7 text-[#d6e2ec]">Tracked down and fixed bugs in the backend so the API stayed reliable.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-    <ul class="mt-6 flex flex-wrap gap-2 border-t border-brand-800 pt-5 font-mono text-xs"><li class="rounded bg-brand-800 px-2 py-1 text-brand-100">NestJS</li><li class="rounded bg-brand-800 px-2 py-1 text-brand-100">TypeScript</li><li class="rounded bg-brand-800 px-2 py-1 text-brand-100">Tile38</li><li class="rounded bg-brand-800 px-2 py-1 text-brand-100">REST API</li><li class="rounded bg-brand-800 px-2 py-1 text-brand-100">Python</li><li class="rounded bg-brand-800 px-2 py-1 text-brand-100">Machine learning</li></ul>
+    <span class="win-title font-mono text-xs text-brand-300" data-text="@experience"></span>
+    <div id="experience-body"></div>
   </section>
 
   <!-- projects.ts: Telescope-style picker -->
   <section id="projects" data-sec="projects.ts" class="win rounded-lg border border-brand-600 bg-brand-950/85 backdrop-blur-sm">
-    <span class="win-title font-mono text-xs text-brand-300">Telescope · projects</span>
+    <span class="win-title font-mono text-xs text-brand-300" data-text="ui.projects.window"></span>
     <div class="grid md:grid-cols-[300px_1fr]">
       <div class="border-b md:border-b-0 md:border-r border-brand-800 p-4">
-        <p class="flex items-center gap-2 rounded border border-brand-700 px-3 py-2 font-mono text-sm text-brand-300"><span class="text-brand-500">&gt;</span> projects<span class="cursor inline-block h-4 w-2 bg-brand-400" aria-hidden="true"></span></p>
+        <p class="flex items-center gap-2 rounded border border-brand-700 px-3 py-2 font-mono text-sm text-brand-300"><span class="text-brand-500">&gt;</span> <span data-text="ui.projects.prompt"></span><span class="cursor inline-block h-4 w-2 bg-brand-400" aria-hidden="true"></span></p>
         <ul id="picker" role="listbox" aria-label="Projects" class="mt-3 space-y-1 font-mono text-[13px]"></ul>
-        <p class="mt-4 font-mono text-[11px] text-brand-500"><span class="text-[#e0b062]">[+]</span> in progress · <span class="text-[#9be07a]">✓</span> finished · <span class="rounded bg-[#9ecbe8]/15 px-1 text-[#9ecbe8]">prod</span> production<span class="hidden md:inline"><br>↑/↓ or click to preview</span></p>
+        <p class="mt-4 font-mono text-[11px] text-brand-500"><span class="text-[#e0b062]">[+]</span> <span data-text="ui.projects.wip"></span> · <span class="text-[#9be07a]">✓</span> <span data-text="ui.projects.done"></span> · <span class="rounded bg-[#9ecbe8]/15 px-1 text-[#9ecbe8]" data-text="ui.projects.prodTag"></span> <span data-text="ui.projects.prod"></span><span class="hidden md:inline"><br><span data-text="ui.projects.hint"></span></span></p>
       </div>
       <div id="preview" class="min-w-0 p-6 sm:p-8" aria-live="polite"></div>
     </div>
@@ -164,133 +99,58 @@
 
   <!-- contact: command line -->
   <section id="contact" data-sec="contact" class="win rounded-lg border border-brand-600 bg-brand-900/90 backdrop-blur-sm p-6 sm:p-8">
-    <span class="win-title font-mono text-xs text-brand-300">contact</span>
-    <p class="text-lg text-white">Want to work together? My inbox is open.</p>
+    <span class="win-title font-mono text-xs text-brand-300" data-text="@contact"></span>
+    <p id="contact-line" class="text-lg text-white"></p>
     <div class="mt-4 flex flex-wrap items-center gap-3">
-      <p class="w-full sm:w-auto sm:flex-1 min-w-0 rounded bg-brand-950 px-4 py-3 font-mono text-sm sm:text-base text-white"><span class="text-brand-500">:</span>email <wbr><a href="mailto:amroalqashat05@gmail.com" class="whitespace-nowrap underline decoration-brand-500 underline-offset-4 hover:decoration-white">amroalqashat05@gmail.com</a></p>
+      <p class="w-full sm:w-auto sm:flex-1 min-w-0 rounded bg-brand-950 px-4 py-3 font-mono text-sm sm:text-base text-white"><span class="text-brand-500">:</span><span data-text="ui.contact.command"></span> <wbr><a id="contact-email" class="whitespace-nowrap underline decoration-brand-500 underline-offset-4 hover:decoration-white"></a></p>
       <span class="group relative inline-flex">
-        <button type="button" id="copy" aria-label="Copy email" class="rounded bg-brand-500 px-4 py-3 font-mono text-sm font-medium text-brand-950 hover:bg-brand-400">yank</button>
-        <span id="copy-tip" role="tooltip" class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded border border-brand-600 bg-brand-950 px-2 py-1 font-mono text-[11px] text-brand-200 opacity-0 shadow-lg transition duration-100 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100">copy email</span>
+        <button type="button" id="copy" aria-label="Copy email" class="rounded bg-brand-500 px-4 py-3 font-mono text-sm font-medium text-brand-950 hover:bg-brand-400" data-text="ui.contact.yank"></button>
+        <span id="copy-tip" role="tooltip" class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded border border-brand-600 bg-brand-950 px-2 py-1 font-mono text-[11px] text-brand-200 opacity-0 shadow-lg transition duration-100 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100" data-text="ui.contact.tip"></span>
       </span>
     </div>
   </section>
 </main>
 
 <!-- Full-size screenshot viewer, styled as a floating window -->
-<dialog id="viewer" aria-labelledby="v-title" class="m-auto w-[min(1200px,94vw)] max-h-[94vh] overflow-visible bg-transparent p-0 text-brand-100 backdrop:bg-brand-950/85 backdrop:backdrop-blur-sm">
+<dialog id="viewer" tabindex="-1" aria-labelledby="v-title" class="outline-none m-auto w-[min(1200px,94vw)] max-h-[94vh] overflow-visible bg-transparent p-0 text-brand-100 backdrop:bg-brand-950/85 backdrop:backdrop-blur-sm">
   <div class="win rounded-lg border border-brand-500 bg-brand-950">
     <span id="v-title" class="win-title font-mono text-xs text-brand-200"></span>
     <img id="v-img" src="" alt="" class="block max-h-[78vh] w-full rounded-t-lg object-contain">
     <div class="flex items-center gap-2 border-t border-brand-800 px-3 py-2 font-mono text-xs">
-      <button type="button" id="v-prev" class="rounded border border-brand-700 px-2.5 py-1 hover:border-brand-400" aria-label="Previous screenshot">h ←</button>
-      <button type="button" id="v-next" class="rounded border border-brand-700 px-2.5 py-1 hover:border-brand-400" aria-label="Next screenshot">l →</button>
+      <span class="group relative inline-flex">
+        <button type="button" id="v-prev" class="rounded border border-brand-700 px-2.5 py-1 hover:border-brand-400" aria-label="Previous screenshot" data-text="ui.viewer.prev"></button>
+        <span role="tooltip" class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded border border-brand-600 bg-brand-950 px-2 py-1 font-mono text-[11px] text-brand-200 opacity-0 shadow-lg transition duration-100 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100" data-text="ui.viewer.prevHint"></span>
+      </span>
+      <span class="group relative inline-flex">
+        <button type="button" id="v-next" class="rounded border border-brand-700 px-2.5 py-1 hover:border-brand-400" aria-label="Next screenshot" data-text="ui.viewer.next"></button>
+        <span role="tooltip" class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded border border-brand-600 bg-brand-950 px-2 py-1 font-mono text-[11px] text-brand-200 opacity-0 shadow-lg transition duration-100 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100" data-text="ui.viewer.nextHint"></span>
+      </span>
       <span id="v-cap" class="truncate px-2 text-brand-300"></span>
-      <button type="button" id="v-close" class="ml-auto rounded bg-brand-500 px-2.5 py-1 font-medium text-brand-950 hover:bg-brand-400">:q</button>
+      <span class="group relative inline-flex ml-auto">
+        <button type="button" id="v-close" class="rounded bg-brand-500 px-2.5 py-1 font-medium text-brand-950 hover:bg-brand-400" data-text="ui.viewer.close"></button>
+        <span role="tooltip" class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded border border-brand-600 bg-brand-950 px-2 py-1 font-mono text-[11px] text-brand-200 opacity-0 shadow-lg transition duration-100 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100" data-text="ui.viewer.closeHint"></span>
+      </span>
     </div>
   </div>
 </dialog>
 
 <!-- Status line -->
 <footer class="fixed inset-x-0 bottom-0 z-20 flex h-7 items-stretch bg-brand-900 font-mono text-xs border-t border-brand-800">
-  <span id="mode" class="flex items-center bg-brand-500 px-3 font-bold text-brand-950">NORMAL</span>
-  <span class="hidden sm:flex items-center bg-brand-700 px-3 text-white">main</span>
-  <span id="file" class="flex items-center px-3 text-brand-200 truncate">~/amroalqashat.dev/home.md</span>
-  <span class="ml-auto hidden md:flex items-center px-3 text-brand-400">j/k scroll · 1–4 buffers · gg/G</span>
-  <span class="hidden sm:flex items-center bg-brand-800 px-3 text-brand-200">amman <span id="clock" class="ml-1.5"></span></span>
-  <span id="pos" class="flex items-center bg-brand-500 px-3 font-bold text-brand-950">Top</span>
+  <span id="mode" class="flex items-center bg-brand-500 px-3 font-bold text-brand-950" data-text="ui.status.mode"></span>
+  <span class="hidden sm:flex items-center bg-brand-700 px-3 text-white" data-text="ui.status.branch"></span>
+  <span id="file" class="flex items-center px-3 text-brand-200 truncate"></span>
+  <span class="ml-auto hidden md:flex items-center px-3 text-brand-400" data-text="ui.status.hint"></span>
+  <span class="hidden sm:flex items-center bg-brand-800 px-3 text-brand-200"><span data-text="ui.status.clockLabel"></span> <span id="clock" class="ml-1.5"></span></span>
+  <span id="pos" class="flex items-center bg-brand-500 px-3 font-bold text-brand-950"></span>
 </footer>
 
+<script src="data.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
 
   // --- background code (NestJS), lightly highlighted then blurred by CSS
-  // real code from QCMS: the permission guard and the scope check
-  const code = `import {
-  CanActivate,
-  ExecutionContext,
-  ForbiddenException,
-  Injectable,
-  UnauthorizedException,
-} from '@nestjs/common';
-import { Reflector } from '@nestjs/core';
-import type { Request } from 'express';
-import type { ScopeType } from '../../prisma/generated/client';
-import {
-  Permission,
-  type PermissionAccess,
-} from '../decorators/permissions-access.decorator';
-import { AuthorizationService } from '../authorization.service';
-import {
-  ROUTE_ACCESS,
-  type RouteAccess,
-} from '../../auth/decorators/route-access.decorator';
-
-type AuthenticatedRequest = Request & {
-  user?: { id: string; isSuperAdmin: boolean };
-  actorEndpointPermissionScope?: ScopeType;
-};
-
-@Injectable()
-export class PermissionGuard implements CanActivate {
-  constructor(
-    private readonly reflector: Reflector,
-    private readonly authorization: AuthorizationService,
-  ) {}
-
-  async canActivate(context: ExecutionContext): Promise<boolean> {
-    const requiredPermission =
-      this.reflector.getAllAndOverride<PermissionAccess>(Permission, [
-        context.getHandler(),
-        context.getClass(),
-      ]);
-
-    const access = this.reflector.getAllAndOverride<RouteAccess>(ROUTE_ACCESS, [
-      context.getHandler(),
-      context.getClass(),
-    ]);
-    // Public and onboarding routes do not establish request.user.
-    if (
-      (access?.kind === 'public' || access?.kind === 'onboarding') &&
-      !requiredPermission
-    ) {
-      return true;
-    }
-
-    const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
-    const staffId = request.user?.id;
-    if (!staffId) throw new UnauthorizedException('يرجى تسجيل الدخول أولًا');
-
-    if (access?.kind === 'authenticated' && !requiredPermission) return true;
-
-    if (!requiredPermission) {
-      throw new ForbiddenException('ليس لديك صلاحية للوصول إلى هذه الصفحة');
-    }
-
-    request.actorEndpointPermissionScope =
-      await this.authorization.getAllowedScope(staffId, requiredPermission);
-    return true;
-  }
-}
-
-import { ScopeType } from '../../prisma/generated/client';
-
-const scopeRank: Record<ScopeType, number> = {
-  [ScopeType.CENTER_WIDE]: 0,
-  [ScopeType.ASSIGNED_CLASS]: 1,
-  [ScopeType.OWN_ACCOUNT]: 2,
-};
-
-export function canAssignScope(
-  grantedScopes: ReadonlySet<ScopeType> | undefined,
-  requestedScope: ScopeType,
-): boolean {
-  if (!grantedScopes) return false;
-  return [...grantedScopes].some(
-    (grantedScope) => scopeRank[grantedScope] <= scopeRank[requestedScope],
-  );
-}
-`;
+  const code = DATA.background.code;
   const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   // one pass, so highlighting never matches inside its own markup
   const tok = /(\/\/.*)|('[^']*'|`[^`]*`)|(@\w+)|\b(import|from|export|class|constructor|private|readonly|return|async|await|const|if|throw|new)\b/g;
@@ -304,19 +164,87 @@ export function canAssignScope(
     return out + esc(s.slice(last));
   };
   const lines = code.split('\n');
-  const width = Math.max(...lines.map(l => l.length)) + 10;
   const rows = [];
-  for (let r = 0; r < 4; r++) for (const [i, l] of lines.entries())
-    rows.push(String(r * lines.length + i + 1).padStart(4) + '  ' + hl(l) + ' '.repeat(Math.max(0, width - l.length)) + hl(lines[(i + 17) % lines.length]));
+  for (let r = 0; r < 2; r++) for (const [i, l] of lines.entries())
+    rows.push(String(r * lines.length + i + 1).padStart(4) + '   ' + hl(l));
   $('bg').innerHTML = rows.join('\n');
 
+
+  // ---- every fixed label comes from data.js: data-text="a.b.c" is a path into DATA,
+  //      "@id" is a section's window title (name + ext)
+  const UI = DATA.ui;
+  const SEC = DATA.sections;
+  const pathGet = path => path.split('.').reduce((o, k) => o?.[k], DATA) ?? '';
+  const secTitle = id => (SEC[id]?.name ?? id) + (SEC[id]?.ext ?? '');
+  document.querySelectorAll('[data-text]').forEach(el => {
+    const t = el.dataset.text;
+    el.textContent = t.startsWith('@') ? secTitle(t.slice(1)) : pathGet(t);
+  });
+  document.querySelectorAll('[data-sec]').forEach(el => { el.dataset.sec = secTitle(el.id); });
+  $('home-gutter').innerHTML = Array.from({ length: SEC.home.lines ?? 12 }, (_, i) => `<li>${i + 1}</li>`).join('');
+
+  // ---- sections built from data.js
+  const linkify = html => html.replace(/\[([^\]]+)\]\(#([^)]+)\)/g, (m, label, file) =>
+    `<button type="button" data-goto-file="${file}" class="underline decoration-brand-500 underline-offset-4 hover:decoration-white">${label}</button>`);
+  const NVIM = '<span class="nvim inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[#9ecbe8]/40 bg-[#9ecbe8]/10 px-2 py-[0.1em] align-[0.05em] font-mono text-[0.85em] leading-snug font-medium text-[#b9dcf0]"><span class="text-[#9ecbe8]/70" aria-hidden="true">❯</span>Neovim<span class="cursor ml-px inline-block h-[0.9em] w-[0.42em] bg-[#b9dcf0]/80" aria-hidden="true"></span></span>';
+  const linkBtn = (href, label, primary) => `<a href="${esc(href)}" ${href.startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer" '}class="rounded px-4 py-2 ${primary ? 'bg-brand-500 font-medium text-brand-950 hover:bg-brand-400' : 'border border-brand-600 text-white hover:border-brand-400'}">${label}</a>`;
+  const chips = list => list.map(t => `<li class="rounded bg-brand-800 px-2 py-1 text-brand-100">${esc(t)}</li>`).join('');
+
+  { const pr = DATA.profile, L = pr.links;
+    $('home-body').innerHTML = `
+        <p class="font-mono text-sm text-brand-400"># ${esc(pr.role)} · ${esc(pr.location)}</p>
+        <h1 class="mt-4 text-5xl sm:text-6xl font-semibold tracking-tight text-white">${esc(pr.name)}<span class="cursor ml-1 inline-block h-[0.9em] w-[0.45em] translate-y-[0.1em] bg-brand-400" aria-hidden="true"></span></h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-brand-200">${linkify(esc(pr.bio)).replace('{neovim}', NVIM)}</p>
+        <div class="mt-8 flex flex-wrap gap-3 font-mono text-sm">
+          ${L.cv ? linkBtn(L.cv, UI.buttons.cv, true) : ''}${L.github ? linkBtn(L.github, UI.buttons.github) : ''}${L.linkedin ? linkBtn(L.linkedin, UI.buttons.linkedin) : ''}${linkBtn('#contact', UI.buttons.email)}
+        </div>`;
+    document.title = DATA.site.title;
+    document.querySelector('meta[name=description]').content = DATA.site.description;
+  }
+
+  { const ed = DATA.education;
+    $('education-body').innerHTML = `
+    <p class="font-mono text-xs text-brand-400">${esc(ed.dates)}${ed.note ? ` <span class="text-brand-600">· ${esc(ed.note)}</span>` : ''}</p>
+    <h2 class="mt-2 text-xl font-semibold text-white">${esc(ed.degree)}</h2>
+    <p class="text-brand-300">${esc(ed.school)}</p>
+    ${ed.gpa ? `<p class="mt-1 text-brand-300">${esc(UI.education.gpa)} <span class="font-mono font-semibold text-white">${esc(ed.gpa)}</span> <span class="text-brand-500">${esc(ed.gpaNote || '')}</span></p>` : ''}
+    <div class="mt-5">
+      <p class="flex flex-wrap items-baseline gap-x-2 font-mono text-xs text-brand-500"><span class="text-brand-300">${esc(UI.education.timeline)}</span><span class="text-brand-700">·</span>${esc(ed.timelineLabel)}</p>
+      <ol class="ml-1.5 mt-4 space-y-5 border-l-2 border-brand-700">${ed.years.map(y => `
+        <li class="relative pl-5"><span class="absolute -left-[0.4rem] top-1.5 h-3 w-3 rounded-full ${y.current ? 'bg-[#e0b062] ring-4 ring-[#e0b062]/20' : 'border-2 border-brand-500 bg-brand-950'}"></span>
+          <p class="font-mono text-[14px]"><span class="font-semibold text-[#9ecbe8]">${esc(y.label)}</span> <span class="text-brand-500">· ${esc(y.when)}</span></p>
+          <div class="mt-1">${y.lines.map(l => `<p class="font-sans text-[15px] leading-7 text-[#d6e2ec]">${linkify(esc(l))}</p>`).join('')}</div>
+        </li>`).join('')}
+      </ol>
+    </div>
+    ${ed.languages?.length ? `<p class="mt-5 font-mono text-[13px]"><span class="text-brand-500">${esc(UI.education.languages)}</span> <span class="ml-2"></span>${ed.languages.map(l => `<span class="text-brand-100">${esc(l.name)}</span>${l.level ? ` <span class="text-brand-500">(${esc(l.level)})</span>` : ''}`).join(' <span class="text-brand-700">·</span> ')}</p>` : ''}`;
+  }
+
+  $('experience-body').innerHTML = DATA.experience.map((job, j) => `
+    ${j ? '<hr class="my-8 border-brand-800">' : ''}
+    <p class="font-mono text-xs text-brand-400">${esc(job.dates)}${job.length ? ` <span class="text-brand-600">· ${esc(job.length)}</span>` : ''}</p>
+    <h2 class="mt-2 text-xl font-semibold text-white">${esc(job.title)}</h2>
+    <p class="text-brand-300">${esc(job.company)}</p>
+    <div class="mt-5">
+      <p class="flex flex-wrap items-baseline gap-x-2 font-mono text-xs text-brand-500"><span class="text-[#e0b062]">${esc(UI.experience.harpoon)}</span><span class="text-brand-700">·</span>${esc(job.label || 'what I worked on')}</p>
+      <ol class="mt-4 space-y-4 border-l-2 border-brand-700 pl-4 font-mono text-[14px]">${job.items.map(([slug, text], i) => `
+        <li class="flex gap-3">
+          <span class="w-3 shrink-0 text-right font-bold text-[#e0b062]">${i + 1}</span>
+          <div class="min-w-0">
+            <p><span class="text-brand-400">${esc(job.slug)}/</span><span class="font-semibold text-[#9ecbe8]">${esc(slug)}</span></p>
+            <p class="mt-1 max-w-[70ch] font-sans text-[15px] leading-7 text-[#d6e2ec]">${linkify(esc(text))}</p>
+          </div>
+        </li>`).join('')}
+      </ol>
+    </div>
+    ${job.tech?.length ? `<ul class="mt-6 flex flex-wrap gap-2 border-t border-brand-800 pt-5 font-mono text-xs">${chips(job.tech)}</ul>` : ''}`).join('');
+
+  $('contact-line').textContent = DATA.contact.line;
+  $('contact-email').textContent = DATA.contact.email;
+  $('contact-email').href = 'mailto:' + DATA.contact.email;
+
   // --- Telescope-style project picker
-  const projects = [
-    { file: 'qcms.ts', prod: true, status: 'wip', shots: [{ src: 'images/qcms/permissions.webp', alt: 'QCMS role editor: each action on a resource is ticked and given a scope, here assigned classes' }, { src: 'images/qcms/form-builder.webp', alt: 'QCMS form builder: drag-and-drop field palette next to an activity registration form' }, { src: 'images/qcms/activities.webp', alt: 'QCMS activities list with scope, halaqa, date and participant count' }], title: 'QCMS · Quran Center Management System', year: '2026', role: 'Team of 3', text: 'An Arabic-first, server-side rendered (SSR) web app built with Handlebars and HTMX. It replaces the paper registers of a Quran memorization center: students and guardians, terms, halaqas (classes), activities and attendance, all in one place. There are no fixed roles: every permission is given on its own and limited to where it applies, so a teacher can manage their own halaqas without seeing anyone else\'s.', highlights: [['Dynamic permissions', 'Every permission is a (resource, action, scope), like (halaqas, read, assigned classes). They live in the database, not the code, so roles and access change without a redeploy. All 73 protected routes declare the (resource, action) they need and are checked before they run.'], ['Dynamic forms', 'Admins build their own registration forms in a drag-and-drop builder. Answers are validated again on the server.'], ['Session & session versioning', 'Logins are server-side sessions stored in PostgreSQL. At sign-in the session copies the account\'s version number (`v0` → `v1` → `v2`…), and every signed-in request compares the two: `same → used`, `different → destroyed`. A password or email change, a reset, or deactivating or deleting the account raises it, signing out every other device.'], ['Full audit trail', '29 kinds of events, from a staff invite to a role change or an archived term, are recorded with who did it, what it affected and whether it worked.'], ['Secure accounts', 'Staff join by invitation and confirm with email codes that are hashed, compared in constant time and locked after 5 tries.']], stack: ['NestJS', 'Handlebars', 'HTMX', 'Form.io', 'PostgreSQL', 'Prisma'], code: 'https://github.com/AmroAlqashat/qcms' },
-    { file: 'slotly.ts', prod: false, status: 'done', shots: [{ src: 'images/placeholder/1.svg', alt: 'Screenshot 1' }, { src: 'images/placeholder/2.svg', alt: 'Screenshot 2' }, { src: 'images/placeholder/3.svg', alt: 'Screenshot 3' }], title: 'Slotly · appointment booking', year: '2026', role: 'Solo', text: 'A full-stack booking app: a NestJS and Prisma REST API with a Next.js client. Businesses list their services with a duration and price and set their weekly hours; customers search businesses, pick a free slot and book it, and the business confirms and completes it.', highlights: [['No double booking', 'Free slots come from the business\'s hours minus its pending and confirmed bookings, in Amman time. Booking checks the slot again inside a `Serializable` transaction, so two customers clicking the same time at once can\'t both get it.'], ['JWT in httpOnly cookies', 'A short-lived JWT access token and a refresh token, both in `httpOnly` cookies that page scripts can\'t read. The refresh cookie is only sent to `/auth` routes.'], ['Refresh-token rotation', 'The refresh token is a random 32-byte value stored only as a `SHA-256` hash. Every refresh issues a new pair and replaces the hash, so an old token stops working, and logout erases it.']], stack: ['NestJS', 'Next.js', 'Prisma', 'PostgreSQL'], code: 'https://github.com/AmroAlqashat/Appointment-system' },
-    { file: 'rag-research.py', prod: true, status: 'wip', shots: [], title: 'RAG research', year: '2026', role: 'Team of 3', text: 'A research assistant that runs a local model and calls a tool to search Scopus, then answers from the papers it finds.', highlights: [['Runs locally', 'Qwen3.5 9B in LM Studio. No paid API.'], ['Scopus as a tool', 'The model calls an MCP tool to search Scopus instead of answering from memory.'], ['Abstract fallback', 'When Scopus won\'t give an abstract, or a paper has no DOI, it finds the paper on OpenAlex by DOI or title.'], ['Tested without tools', 'Same model, same question: with tools, 3 of 3 cited papers were real and 6 of 6 numbers matched the abstracts. Without tools, 0 of 3 papers existed.']], stack: ['Python', 'Qwen3.5 9B', 'LM Studio', 'MCP', 'Scopus API'] },
-    { file: 'weather.js', prod: false, status: 'done', shots: [], title: 'Weather web app', year: '2024', role: 'Solo', text: 'Search any city for its current temperature, humidity and conditions.', highlights: [['Two ways to log in', 'Email and password hashed with bcrypt, or Google sign-in, using Passport and sessions.'], ['Favorite cities', 'Each user\'s favorite cities are saved in PostgreSQL.'], ['Live weather', 'Current conditions come from the OpenWeatherMap API.']], stack: ['Express', 'EJS', 'PostgreSQL', 'Passport'], code: 'https://github.com/AmroAlqashat/Weather-Web-App' },
-  ];
+  const projects = DATA.projects;
   // highlights in the style of lazy.nvim's "Loaded" list
   const flatLabel = (main, rest) => `<p class="flex flex-wrap items-baseline gap-x-2 font-mono text-xs text-brand-500"><span class="text-brand-300">${main}</span>${rest ? `<span class="text-brand-700">·</span>${rest}` : ''}</p>`;
   // "(a, b, c)" in a description is shown as a code tuple
@@ -325,7 +253,7 @@ export function canAssignScope(
   // glassy bubble that appears behind an element while that element is hovered
   const bubble = 'relative isolate before:absolute before:-z-10 before:rounded-xl before:bg-white/[0.05] before:backdrop-blur-md before:ring-1 before:ring-white/10 before:shadow-[0_8px_30px_rgba(0,0,0,0.2)] before:opacity-0 before:scale-[0.96] before:transition before:duration-100 before:ease-out hover:before:opacity-100 hover:before:scale-100';
   const hlLoaded = p => `<section class="mt-7" aria-label="Highlights">
-        ${flatLabel('<span class="rounded bg-[#9ecbe8]/15 px-1.5 text-[#9ecbe8]">lazy.nvim</span>', `<span class="text-brand-300">core features</span> <span class="text-brand-700">·</span> Loaded <span class="text-[#9be07a]">${p.highlights.length}/${p.highlights.length}</span>`)}
+        ${flatLabel('<span class="rounded bg-[#9ecbe8]/15 px-1.5 text-[#9ecbe8]">' + esc(UI.projects.lazy) + '</span>', `<span class="text-brand-300">${esc(UI.projects.features)}</span> <span class="text-brand-700">·</span> ${esc(UI.projects.loaded)} <span class="text-[#9be07a]">${p.highlights.length}/${p.highlights.length}</span>`)}
         <ul class="mt-4 space-y-5 border-l-2 border-[#9be07a]/30 pl-4 font-mono text-[14px]">${p.highlights.map(([t, d]) => `
           <li>
             <p class="${bubble} group/title w-fit before:-inset-x-2.5 before:-inset-y-1"><span class="inline-block text-[#9be07a] transition-transform duration-100 group-hover/title:scale-125" aria-hidden="true">●</span> <span class="font-semibold text-[#9ecbe8]">${esc(t)}</span></p>
@@ -338,8 +266,8 @@ export function canAssignScope(
     picker.innerHTML = projects.map((p, i) => `
       <li><button type="button" role="option" aria-selected="${i === sel}" data-i="${i}"
         class="flex w-full items-center justify-between gap-2 rounded px-2.5 py-2 text-left ${i === sel ? 'bg-brand-700 text-white' : 'text-brand-200 hover:bg-brand-900'}">
-        <span class="min-w-0 whitespace-nowrap"><span class="inline-block w-[2ch] ${i === sel ? 'text-brand-300' : 'text-brand-600'}" aria-hidden="true">${i === sel ? '❯' : ''}</span>${esc(p.file)}${p.status === 'wip' ? ' <span class="text-[#e0b062]" title="in progress">[+]</span>' : ' <span class="text-[#9be07a]" title="finished">✓</span>'}</span>
-        <span class="flex shrink-0 items-center gap-1.5 text-[11px] ${i === sel ? 'text-brand-200' : 'text-brand-500'}">${p.prod ? '<span class="rounded bg-[#9ecbe8]/15 px-1 text-[10px] text-[#9ecbe8]" title="production">prod</span>' : ''}${p.year}</span>
+        <span class="min-w-0 whitespace-nowrap"><span class="inline-block w-[2ch] ${i === sel ? 'text-brand-300' : 'text-brand-600'}" aria-hidden="true">${i === sel ? '❯' : ''}</span>${esc(p.file)}${p.status === 'wip' ? ` <span class="text-[#e0b062]" title="${esc(UI.projects.wip)}">[+]</span>` : ` <span class="text-[#9be07a]" title="${esc(UI.projects.done)}">✓</span>`}</span>
+        <span class="flex shrink-0 items-center gap-1.5 text-[11px] ${i === sel ? 'text-brand-200' : 'text-brand-500'}">${p.prod ? `<span class="rounded bg-[#9ecbe8]/15 px-1 text-[10px] text-[#9ecbe8]" title="${esc(UI.projects.prod)}">${esc(UI.projects.prodTag)}</span>` : ''}${p.year}</span>
       </button></li>`).join('');
     const p = projects[sel];
     const parts = {
@@ -353,7 +281,7 @@ export function canAssignScope(
           <button type="button" data-shot="${i}" aria-label="Show screenshot ${i + 1}" aria-pressed="${i === shot}"
             class="h-10 w-16 sm:h-12 sm:w-20 shrink-0 overflow-hidden rounded border ${i === shot ? 'border-brand-300' : 'border-brand-800 opacity-60 hover:opacity-100'}">
             <img src="${esc(sh.src)}" alt="" loading="lazy" class="h-full w-full object-cover object-top"></button>`).join('')}
-          <span class="ml-auto shrink-0 whitespace-nowrap font-mono text-[11px] text-brand-500">${shot + 1}/${p.shots.length}<span class="hidden sm:inline"> · click to enlarge</span></span></div>` : ''}
+          <span class="ml-auto shrink-0 whitespace-nowrap font-mono text-[11px] text-brand-500">${shot + 1}/${p.shots.length}<span class="hidden sm:inline"> · ${esc(UI.projects.enlarge)}</span></span></div>` : ''}
       </figure>` : '',
       hl: hlLoaded(p),
     };
@@ -361,17 +289,17 @@ export function canAssignScope(
       <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
         <p class="font-mono text-xs text-brand-400">${esc(p.file)} · ${esc(p.role)} · ${p.year}</p>
         ${p.status === 'wip'
-          ? '<span class="inline-flex items-center gap-1.5 rounded border border-[#e0b062]/50 bg-[#e0b062]/10 px-2 py-0.5 font-mono text-[11px] text-[#e0b062]"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-[#e0b062]" aria-hidden="true"></span>in progress</span>'
-          : '<span class="inline-flex items-center gap-1.5 rounded border border-[#57a143]/50 bg-[#57a143]/10 px-2 py-0.5 font-mono text-[11px] text-[#9be07a]"><span aria-hidden="true">✓</span>finished</span>'}
+          ? '<span class="inline-flex items-center gap-1.5 rounded border border-[#e0b062]/50 bg-[#e0b062]/10 px-2 py-0.5 font-mono text-[11px] text-[#e0b062]"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-[#e0b062]" aria-hidden="true"></span>' + esc(UI.projects.wip) + '</span>'
+          : '<span class="inline-flex items-center gap-1.5 rounded border border-[#57a143]/50 bg-[#57a143]/10 px-2 py-0.5 font-mono text-[11px] text-[#9be07a]"><span aria-hidden="true">✓</span>' + esc(UI.projects.done) + '</span>'}
         ${p.prod
-          ? '<span class="inline-flex items-center gap-1.5 rounded border border-[#9ecbe8]/50 bg-[#9ecbe8]/10 px-2 py-0.5 font-mono text-[11px] text-[#9ecbe8]" title="Built to be used for real"><span aria-hidden="true">▲</span>production</span>'
-          : '<span class="inline-flex items-center gap-1.5 rounded border border-brand-600 px-2 py-0.5 font-mono text-[11px] text-brand-300" title="Built to learn and practice"><span aria-hidden="true">◇</span>personal project</span>'}
+          ? '<span class="inline-flex items-center gap-1.5 rounded border border-[#9ecbe8]/50 bg-[#9ecbe8]/10 px-2 py-0.5 font-mono text-[11px] text-[#9ecbe8]" title="' + esc(UI.projects.prodHint) + '"><span aria-hidden="true">▲</span>' + esc(UI.projects.prod) + '</span>'
+          : '<span class="inline-flex items-center gap-1.5 rounded border border-brand-600 px-2 py-0.5 font-mono text-[11px] text-brand-300" title="' + esc(UI.projects.personalHint) + '"><span aria-hidden="true">◇</span>' + esc(UI.projects.personal) + '</span>'}
       </div>
       <h3 class="mt-2 text-2xl font-semibold text-white">${esc(p.title)}</h3>
       ${parts.desc}${parts.hl}${parts.gal}
       <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-brand-800 pt-5">
         <ul class="flex flex-wrap gap-2 font-mono text-xs">${p.stack.map(s => `<li class="rounded bg-brand-800 px-2 py-1 text-brand-100">${esc(s)}</li>`).join('')}</ul>
-        ${p.code ? `<a href="${p.code}" target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-white underline decoration-brand-500 underline-offset-4 hover:decoration-white">:view code</a>` : ''}
+        ${p.code ? `<a href="${p.code}" target="_blank" rel="noopener noreferrer" class="font-mono text-sm text-white underline decoration-brand-500 underline-offset-4 hover:decoration-white">${esc(UI.projects.viewCode)}</a>` : ''}
       </div>`;
   };
   picker.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { sel = +b.dataset.i; shot = 0; render(); picker.querySelector(`[data-i="${sel}"]`).focus(); } });
@@ -394,7 +322,7 @@ export function canAssignScope(
   preview.addEventListener('click', e => {
     const t = e.target.closest('[data-shot]');
     if (t) { shot = +t.dataset.shot; render(); preview.querySelector(`[data-shot="${shot}"]`).focus(); return; }
-    if (e.target.closest('[data-open]')) { showShot(); viewer.showModal(); }
+    if (e.target.closest('[data-open]')) { showShot(); viewer.showModal(); viewer.focus(); }
   });
   $('v-prev').addEventListener('click', () => step(-1));
   $('v-next').addEventListener('click', () => step(1));
@@ -410,8 +338,9 @@ export function canAssignScope(
   render();
 
   document.addEventListener('click', e => {
-    const b = e.target.closest('[data-goto-project]'); if (!b) return;
-    sel = +b.dataset.gotoProject; shot = 0; render();
+    const b = e.target.closest('[data-goto-file]'); if (!b) return;
+    const i = projects.findIndex(p => p.file === b.dataset.gotoFile); if (i < 0) return;
+    sel = i; shot = 0; render();
     document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
   });
 
@@ -420,12 +349,12 @@ export function canAssignScope(
   const bufs = [...document.querySelectorAll('[data-buf]')];
   const status = () => {
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-    $('pos').textContent = y < 8 ? 'Top' : y >= max - 8 ? 'Bot' : Math.round(y / max * 100) + '%';
+    $('pos').textContent = y < 8 ? UI.status.top : y >= max - 8 ? UI.status.bottom : Math.round(y / max * 100) + '%';
     let cur = secs[0];
     for (const s of secs) if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s;
     if (y < 8) cur = secs[0];
     const name = cur.dataset.sec;
-    $('file').textContent = '~/amroalqashat.dev/' + name;
+    $('file').textContent = `~/${DATA.site.domain}/${name}`;
     bufs.forEach(b => {
       const on = b.getAttribute('href') === '#' + cur.id || (cur.id === 'contact' && b.getAttribute('href') === '#projects');
       b.classList.toggle('bg-brand-950', on); b.classList.toggle('text-white', on);
@@ -433,23 +362,23 @@ export function canAssignScope(
     });
   };
   addEventListener('scroll', status, { passive: true }); addEventListener('resize', status); status();
-  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Amman', hour: '2-digit', minute: '2-digit' });
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: DATA.site.timezone, hour: '2-digit', minute: '2-digit' });
   const tick = () => { $('clock').textContent = fmt.format(new Date()); }; tick(); setInterval(tick, 30000);
 
   // --- yank email
-  const EMAIL = 'amroalqashat05@gmail.com';
+  const EMAIL = DATA.contact.email;
   let tipTimer;
   $('copy').addEventListener('click', async () => {
     const tip = $('copy-tip');
     let ok = true;
     try { await navigator.clipboard.writeText(EMAIL); } catch { ok = false; }
-    $('copy').textContent = ok ? 'yanked' : 'yank';
-    tip.textContent = ok ? '✓ copied' : 'copy failed';
+    $('copy').textContent = ok ? UI.contact.yanked : UI.contact.yank;
+    tip.textContent = ok ? UI.contact.copied : UI.contact.failed;
     tip.style.color = ok ? '#9be07a' : '';
     clearTimeout(tipTimer);
     tipTimer = setTimeout(() => {
-      $('copy').textContent = 'yank';
-      tip.textContent = 'copy email';
+      $('copy').textContent = UI.contact.yank;
+      tip.textContent = UI.contact.tip;
       tip.style.color = '';
     }, 1600);
   });
@@ -465,7 +394,7 @@ export function canAssignScope(
     else if (k === 'g') { if (Date.now() - lastG < 400) scrollTo({ top: 0 }); lastG = Date.now(); }
     else if (/^[1-4]$/.test(k)) bufs[+k - 1].click();
     else return;
-    $('mode').textContent = 'NORMAL';
+    $('mode').textContent = UI.status.mode;
   });
 }
 </script>
