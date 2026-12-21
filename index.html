@@ -3,8 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Amro Alqashat — Software Engineer</title>
-  <meta name="claude:search" content="A developer portfolio styled like a Neovim session over blurred NestJS code: buffer tabs at the top, floating windows for each section, a Telescope-style project picker with preview, and a status line at the bottom. Vim keys scroll the page. Similar to a terminal or code-editor themed personal site.">
+  <title>Amro Alqashat</title>
   <meta name="description" content="Amro Alqashat, software engineer in Amman, Jordan.">
   <!-- link previews (LinkedIn, WhatsApp, Discord…) don't run JavaScript, so these stay in the HTML -->
   <meta property="og:type" content="website">
@@ -28,10 +27,10 @@
 
 <!-- Tab line: sections as open buffers -->
 <nav aria-label="Sections" class="fixed inset-x-0 top-0 z-20 flex h-10 items-stretch overflow-x-auto bg-brand-900 font-mono text-[11px] min-[360px]:text-[12px] sm:text-[13px] border-b border-brand-800">
-  <a href="#home"       data-buf class="buf flex shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 px-2 min-[360px]:px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">1</span> <span><span data-text="sections.home.name"></span><span class="hidden sm:inline" data-text="sections.home.ext"></span></span></a>
-  <a href="#education"  data-buf class="buf flex shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 px-2 min-[360px]:px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">2</span> <span><span data-text="sections.education.name"></span><span class="hidden sm:inline" data-text="sections.education.ext"></span></span></a>
-  <a href="#experience" data-buf class="buf flex shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 px-2 min-[360px]:px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">3</span> <span><span data-text="sections.experience.name"></span><span class="hidden sm:inline" data-text="sections.experience.ext"></span></span></a>
-  <a href="#projects"   data-buf class="buf flex shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 px-2 min-[360px]:px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">4</span> <span><span data-text="sections.projects.name"></span><span class="hidden sm:inline" data-text="sections.projects.ext"></span></span></a>
+  <a href="#home"       data-buf class="flex shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 px-2 min-[360px]:px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">1</span> <span><span data-text="sections.home.name"></span><span class="hidden sm:inline" data-text="sections.home.ext"></span></span></a>
+  <a href="#education"  data-buf class="flex shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 px-2 min-[360px]:px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">2</span> <span><span data-text="sections.education.name"></span><span class="hidden sm:inline" data-text="sections.education.ext"></span></span></a>
+  <a href="#experience" data-buf class="flex shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 px-2 min-[360px]:px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">3</span> <span><span data-text="sections.experience.name"></span><span class="hidden sm:inline" data-text="sections.experience.ext"></span></span></a>
+  <a href="#projects"   data-buf class="flex shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 px-2 min-[360px]:px-2.5 sm:px-4 text-brand-300 hover:text-white"><span class="text-brand-500">4</span> <span><span data-text="sections.projects.name"></span><span class="hidden sm:inline" data-text="sections.projects.ext"></span></span></a>
   <span class="ml-auto hidden sm:flex items-center px-4 text-brand-500" data-text="site.domain"></span>
 </nav>
 
@@ -184,7 +183,7 @@
   // ---- sections built from data.js
   const linkify = html => html.replace(/\[([^\]]+)\]\(#([^)]+)\)/g, (m, label, file) =>
     `<button type="button" data-goto-file="${file}" class="-my-1.5 py-1.5 underline decoration-brand-500 underline-offset-4 hover:decoration-white">${label}</button>`);
-  const NVIM = '<span class="nvim inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[#9ecbe8]/40 bg-[#9ecbe8]/10 px-2 py-[0.1em] align-[0.05em] font-mono text-[0.85em] leading-snug font-medium text-[#b9dcf0]"><span class="text-[#9ecbe8]/70" aria-hidden="true">❯</span>Neovim<span class="cursor ml-px inline-block h-[0.9em] w-[0.42em] bg-[#b9dcf0]/80" aria-hidden="true"></span></span>';
+  const NVIM = '<span class="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[#9ecbe8]/40 bg-[#9ecbe8]/10 px-2 py-[0.1em] align-[0.05em] font-mono text-[0.85em] leading-snug font-medium text-[#b9dcf0]"><span class="text-[#9ecbe8]/70" aria-hidden="true">❯</span>Neovim<span class="cursor ml-px inline-block h-[0.9em] w-[0.42em] bg-[#b9dcf0]/80" aria-hidden="true"></span></span>';
   // the blinking cursor stays on the same line as the last word of the name
   const nameWithCursor = name => {
     const words = esc(name).split(' '), last = words.pop();
@@ -195,7 +194,7 @@
 
   { const pr = DATA.profile, L = pr.links;
     $('home-body').innerHTML = `
-        <p class="font-mono text-sm text-brand-400"># ${esc(pr.role)} · ${esc(pr.location)}</p>
+        <p class="font-mono text-sm text-brand-400"># <span class="text-[15px] font-semibold text-[#9ecbe8] underline decoration-wavy decoration-[#9ecbe8]/70 decoration-1 underline-offset-[6px] sm:text-base">${esc(pr.role)}</span> · ${esc(pr.location)}</p>
         <h1 class="mt-4 text-5xl sm:text-6xl font-semibold tracking-tight text-white">${nameWithCursor(pr.name)}</h1>
         <p class="mt-6 max-w-2xl text-lg leading-relaxed text-brand-200">${linkify(esc(pr.bio)).replace('{neovim}', NVIM)}</p>
         <div class="mt-8 grid grid-cols-2 gap-3 font-mono text-sm sm:flex sm:flex-wrap">
@@ -437,7 +436,6 @@
       const i = projects.findIndex(p => p.file === arg); if (i < 0) return;
       sel = i; shot = 0; render(); $('projects').scrollIntoView({ behavior: 'smooth' });
     }
-    else if (kind === 'say') say(arg);
   };
   const cmdExec = () => {
     const q = cmdInput.value.trim().toLowerCase();

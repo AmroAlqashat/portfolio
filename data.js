@@ -10,7 +10,7 @@ window.DATA = {
 
   site: {
     domain: 'amroalqashat.dev',                       // top-right of the tab bar, and the status-line path
-    title: 'Amro Alqashat — Software Engineer',       // browser tab
+    title: 'Amro Alqashat',                           // browser tab
     description: 'Amro Alqashat, software engineer in Amman, Jordan.',  // search engines
     timezone: 'Asia/Amman',                           // the clock in the status line
   },
@@ -139,7 +139,7 @@ export class TermsController {
     contact: { name: 'contact', ext: '' },
   },
 
-  // the ":" command line. run: link:<profile.links key or url> · goto:<section id> · copy:email · say:<message>
+  // the ":" command line. run: link:<profile.links key or url> · goto:<section id> · copy:email
   // (":e <project file>" is added automatically for every project)
   commands: [
     { name: 'cv', desc: 'open my CV', run: 'link:cv' },
