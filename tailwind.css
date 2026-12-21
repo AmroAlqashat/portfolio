@@ -1,0 +1,33 @@
+/* Source for styles.css. After changing classes in index.html, run: npm run build */
+@import "tailwindcss";
+@source not "./styles.css";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-brand-100: #e3eaf1;
+  --color-brand-200: #c8d5e2;
+  --color-brand-300: #a6bbcf;
+  --color-brand-400: #8aa4bd;
+  --color-brand-500: #6a89a7;
+  --color-brand-600: #557390;
+  --color-brand-700: #455f78;
+  --color-brand-800: #374c60;
+  --color-brand-900: #263544;
+  --color-brand-950: #1a2530;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+/* nothing may scroll the page sideways (hidden for older Safari, clip where supported) */
+html, body { overflow-x: hidden; overflow-x: clip; }
+/* no double-tap zoom on phones (pinch zoom still works), and taps respond right away */
+html, body, * { touch-action: manipulation; }
+::selection { background: var(--color-brand-500); color: white; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--color-brand-300); outline-offset: 2px; }
+/* floating-window title sitting on the border, like nvim's float titles */
+.win { position: relative; }
+.win > .win-title { position: absolute; top: -0.7em; left: 1.25rem; padding: 0 .5rem; background: var(--color-brand-950); }
+#bg { filter: blur(2.5px); }
+#bg .k { color: #8aa4bd; } #bg .d { color: #c8d5e2; } #bg .s { color: #a6bbcf; } #bg .c { color: #557390; }
+.cursor { animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
