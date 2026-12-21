@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Amro Alqashat</title>
   <meta name="description" content="Amro Alqashat, software engineer in Amman, Jordan.">
   <!-- link previews (LinkedIn, WhatsApp, Discord…) don't run JavaScript, so these stay in the HTML -->
@@ -12,10 +12,12 @@
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#1a2530">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- fonts are served from this site (no trip to Google before the first paint); these two cover English text -->
+  <link rel="preload" href="fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <!-- loaded before the page is drawn, so the sections never appear empty and then jump -->
+  <script src="data.js"></script>
 </head>
 <body class="bg-brand-950 text-brand-100 font-sans antialiased">
 
@@ -34,7 +36,7 @@
   <span class="ml-auto hidden sm:flex items-center px-4 text-brand-500" data-text="site.domain"></span>
 </nav>
 
-<main class="mx-auto max-w-5xl overflow-x-hidden overflow-x-clip px-4 sm:px-5 pt-24 pb-28 space-y-14">
+<main class="mx-auto max-w-5xl overflow-x-hidden overflow-x-clip pt-24 pb-28 space-y-14">
 
   <!-- home.md -->
   <section id="home" data-sec="home.md" class="win rounded-lg border border-brand-600 bg-brand-950/85 backdrop-blur-sm">
@@ -69,7 +71,7 @@
       <div class="border-b md:border-b-0 md:border-r border-brand-800 p-4">
         <p class="flex items-center gap-2 rounded border border-brand-700 px-3 py-2 font-mono text-sm text-brand-300"><span class="text-brand-500">&gt;</span> <span data-text="ui.projects.prompt"></span><span class="cursor inline-block h-4 w-2 bg-brand-400" aria-hidden="true"></span></p>
         <ul id="picker" role="listbox" aria-label="Projects" class="mt-3 space-y-1 font-mono text-[13px]"></ul>
-        <p class="mt-4 font-mono text-[11px] text-brand-500"><span class="text-[#e0b062]">[+]</span> <span data-text="ui.projects.wip"></span> · <span class="text-[#9be07a]">✓</span> <span data-text="ui.projects.done"></span> · <span class="rounded bg-[#9ecbe8]/15 px-1 text-[#9ecbe8]" data-text="ui.projects.prodTag"></span> <span data-text="ui.projects.prod"></span><span class="hidden md:inline"><br><span data-text="ui.projects.hint"></span></span></p>
+        <p class="mt-4 font-mono text-[11px] text-brand-500"><span class="text-[#e0b062]">[+]</span> <span data-text="ui.projects.wip"></span> · <span class="text-[#9be07a]">✓</span> <span data-text="ui.projects.done"></span> · <span class="rounded bg-[#9ecbe8]/15 px-1 text-[#9ecbe8]" data-text="ui.projects.prodTag"></span> <span data-text="ui.projects.prod"></span><span class="hidden md:inline md:pointer-coarse:hidden"><br><span data-text="ui.projects.hint"></span></span></p>
       </div>
       <div id="preview" class="min-w-0 p-6 sm:p-8" aria-live="polite"></div>
     </div>
@@ -82,7 +84,7 @@
     <div class="mt-4 flex items-center gap-1.5 min-[400px]:gap-2 sm:gap-3">
       <p class="min-w-0 flex-1 rounded bg-brand-950 px-2.5 py-3 font-mono text-[12px] text-white min-[400px]:px-3 min-[400px]:text-[13px] sm:px-4 sm:text-base"><span class="hidden sm:inline"><span class="text-brand-500">:</span><span data-text="ui.contact.command"></span> </span><a id="contact-email" class="-my-2 inline-block max-w-full truncate py-2 align-bottom underline decoration-brand-500 underline-offset-4 hover:decoration-white"></a></p>
       <span class="group relative inline-flex shrink-0">
-        <button type="button" id="copy" aria-label="Copy email" class="rounded bg-brand-500 px-2.5 py-3 min-[400px]:px-3 sm:px-4 font-mono text-sm font-medium text-brand-950 hover:bg-brand-400" data-text="ui.contact.yank"></button>
+        <button type="button" id="copy" aria-label="yank (copy email)" class="rounded bg-brand-500 px-2.5 py-3 min-[400px]:px-3 sm:px-4 font-mono text-sm font-medium text-brand-950 hover:bg-brand-400" data-text="ui.contact.yank"></button>
         <span id="copy-tip" role="tooltip" class="pointer-events-none absolute bottom-full right-0 mb-2 translate-y-1 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 whitespace-nowrap rounded border border-brand-600 bg-brand-950 px-2 py-1 font-mono text-[11px] text-brand-200 opacity-0 shadow-lg transition duration-100 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100" data-text="ui.contact.tip"></span>
       </span>
     </div>
@@ -90,10 +92,10 @@
 </main>
 
 <!-- Full-size screenshot viewer, styled as a floating window -->
-<dialog id="viewer" tabindex="-1" aria-labelledby="v-title" class="outline-none m-auto w-[min(1200px,94vw)] max-h-[94vh] overflow-visible bg-transparent p-0 text-brand-100 backdrop:bg-brand-950/85 backdrop:backdrop-blur-sm">
+<dialog id="viewer" tabindex="-1" aria-labelledby="v-title" class="outline-none m-auto w-[min(1200px,94vw)] max-h-[94dvh] overflow-visible bg-transparent p-0 text-brand-100 backdrop:bg-brand-950/85 backdrop:backdrop-blur-sm">
   <div class="win rounded-lg border border-brand-500 bg-brand-950">
     <span id="v-title" class="win-title font-mono text-xs text-brand-200"></span>
-    <img id="v-img" src="" alt="" class="block max-h-[78vh] w-full rounded-t-lg object-contain">
+    <img id="v-img" src="" alt="" class="block max-h-[78dvh] w-full rounded-t-lg object-contain">
     <div class="flex items-center gap-2 border-t border-brand-800 px-3 py-2 font-mono text-xs">
       <span class="group relative inline-flex">
         <button type="button" id="v-prev" class="whitespace-nowrap rounded border border-brand-700 px-2.5 py-1 hover:border-brand-400" aria-label="Previous screenshot" data-text="ui.viewer.prev"></button>
@@ -119,29 +121,28 @@
       <span class="win-title font-mono text-xs text-[#9ecbe8]" data-text="ui.cmd.title"></span>
       <label class="flex items-center gap-2 px-4 pb-3 pt-4 font-mono text-base">
         <span class="font-bold text-[#9ecbe8]" aria-hidden="true">:</span>
-        <input id="cmd-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-controls="cmd-list" aria-expanded="true"
+        <input id="cmd-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-controls="cmd-list" aria-expanded="true"
                class="min-w-0 flex-1 bg-transparent text-[16px] text-white caret-[#9ecbe8] outline-none placeholder:text-brand-600" aria-label="Command">
       </label>
     </div>
-    <ul id="cmd-list" role="listbox" aria-label="Commands" class="mt-2 max-h-[45vh] overflow-auto rounded-lg border border-brand-700 bg-brand-900/95 py-1 font-mono text-[13px] shadow-xl"></ul>
+    <ul id="cmd-list" role="listbox" aria-label="Commands" class="mt-2 max-h-[45dvh] overflow-auto rounded-lg border border-brand-700 bg-brand-900/95 py-1 font-mono text-[13px] shadow-xl"></ul>
   </div>
 </div>
 
 <!-- message line, like Neovim's messages above the status line -->
-<p id="msg" aria-live="polite" class="pointer-events-none fixed bottom-12 sm:bottom-9 left-3 z-30 rounded border border-brand-700 bg-brand-950/95 px-3 py-1.5 font-mono text-xs opacity-0 transition duration-150"></p>
+<p id="msg" aria-live="polite" class="pointer-events-none fixed bottom-12 sm:bottom-9 sm:pointer-coarse:bottom-12 left-3 z-30 rounded border border-brand-700 bg-brand-950/95 px-3 py-1.5 font-mono text-xs opacity-0 transition duration-150"></p>
 
 <!-- Status line -->
-<footer class="fixed inset-x-0 bottom-0 z-20 flex h-10 sm:h-7 items-stretch bg-brand-900 font-mono text-xs border-t border-brand-800">
+<footer class="fixed inset-x-0 bottom-0 z-20 flex h-[39px] sm:h-[27px] sm:pointer-coarse:h-[39px] items-stretch bg-brand-900 font-mono text-xs border-t border-brand-800">
   <span id="mode" class="flex items-center bg-brand-500 px-3 font-bold text-white" data-text="ui.status.mode"></span>
-  <button type="button" id="cmd-btn" class="flex min-w-11 items-center justify-center bg-[#9ecbe8] px-3 text-base font-bold text-brand-950 sm:hidden" aria-label="Open command line" data-text="ui.cmd.button"></button>
+  <button type="button" id="cmd-btn" class="flex min-w-11 items-center justify-center bg-[#9ecbe8] px-3 text-base font-bold text-brand-950 sm:hidden sm:pointer-coarse:flex" aria-label="Open command line" data-text="ui.cmd.button"></button>
   <span class="hidden sm:flex items-center bg-brand-700 px-3 text-white" data-text="ui.status.branch"></span>
-  <span id="file" class="min-w-0 flex-1 items-center truncate px-3 leading-10 text-brand-200 sm:flex sm:leading-normal"></span>
-  <span class="ml-auto hidden md:flex items-center px-3 text-brand-400" data-text="ui.status.hint"></span>
+  <span id="file" class="min-w-0 flex-1 items-center truncate px-3 leading-[39px] text-brand-200 sm:flex sm:leading-normal"></span>
+  <span class="ml-auto hidden md:flex md:pointer-coarse:hidden items-center px-3 text-brand-400" data-text="ui.status.hint"></span>
   <span class="hidden sm:flex items-center bg-brand-800 px-3 text-brand-200"><span data-text="ui.status.clockLabel"></span> <span id="clock" class="ml-1.5"></span></span>
   <span id="pos" class="flex items-center bg-brand-500 px-3 font-bold text-white"></span>
 </footer>
 
-<script src="data.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -266,7 +267,7 @@
   let sel = 0, shot = 0;
   const render = () => {
     picker.innerHTML = projects.map((p, i) => `
-      <li><button type="button" role="option" aria-selected="${i === sel}" data-i="${i}"
+      <li role="none"><button type="button" role="option" aria-selected="${i === sel}" data-i="${i}"
         class="flex w-full items-center justify-between gap-2 rounded px-2.5 py-2 text-left ${i === sel ? 'bg-brand-700 text-white' : 'text-brand-200 hover:bg-brand-900'}">
         <span class="min-w-0 whitespace-nowrap"><span class="inline-block w-[2ch] ${i === sel ? 'text-brand-300' : 'text-brand-600'}" aria-hidden="true">${i === sel ? '❯' : ''}</span>${esc(p.file)}${p.status === 'wip' ? ` <span class="text-[#e0b062]" title="${esc(UI.projects.wip)}">[+]</span>` : ` <span class="text-[#9be07a]" title="${esc(UI.projects.done)}">✓</span>`}</span>
         <span class="flex shrink-0 items-center gap-1.5 text-[11px] ${i === sel ? 'text-brand-200' : 'text-brand-500'}">${p.prod ? `<span class="rounded bg-[#9ecbe8]/15 px-1 text-[11px] text-[#9ecbe8]" title="${esc(UI.projects.prod)}">${esc(UI.projects.prodTag)}</span>` : ''}${p.year}</span>
@@ -283,7 +284,7 @@
           <button type="button" data-shot="${i}" aria-label="Show screenshot ${i + 1}" aria-pressed="${i === shot}"
             class="h-10 w-16 sm:h-12 sm:w-20 shrink-0 overflow-hidden rounded border ${i === shot ? 'border-brand-300' : 'border-brand-800 opacity-60 hover:opacity-100'}">
             <img src="${esc(sh.src)}" alt="" loading="lazy" class="h-full w-full object-cover object-top"></button>`).join('')}
-          <span class="ml-auto shrink-0 whitespace-nowrap font-mono text-[11px] text-brand-500">${shot + 1}/${p.shots.length}<span class="hidden sm:inline"> · ${esc(UI.projects.enlarge)}</span></span></div>` : ''}
+          <span class="ml-auto shrink-0 whitespace-nowrap font-mono text-[11px] text-brand-500">${shot + 1}/${p.shots.length}<span class="hidden sm:inline sm:pointer-coarse:hidden"> · ${esc(UI.projects.enlarge)}</span></span></div>` : ''}
       </figure>` : '',
       hl: hlLoaded(p),
     };
@@ -331,6 +332,13 @@
   $('v-close').addEventListener('click', () => viewer.close());
   viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
   viewer.addEventListener('close', () => preview.querySelector('[data-open]')?.focus({ preventScroll: true }));
+  // phones: swipe the screenshot left or right
+  let swipeX = 0, swipeY = 0;
+  vImg.addEventListener('touchstart', e => { swipeX = e.touches[0].clientX; swipeY = e.touches[0].clientY; }, { passive: true });
+  vImg.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - swipeX, dy = e.changedTouches[0].clientY - swipeY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
   viewer.addEventListener('keydown', e => {
     if (e.key === 'l' || e.key === 'ArrowRight') step(1);
     else if (e.key === 'h' || e.key === 'ArrowLeft') step(-1);
@@ -411,7 +419,7 @@
     ];
     cmdSel = Math.min(cmdSel, Math.max(0, cmdMatches.length - 1));
     cmdList.innerHTML = cmdMatches.length ? cmdMatches.map((c, i) => `
-      <li><button type="button" role="option" aria-selected="${i === cmdSel}" data-cmd="${i}" tabindex="-1"
+      <li role="none"><button type="button" role="option" aria-selected="${i === cmdSel}" data-cmd="${i}" tabindex="-1"
         class="flex w-full items-baseline gap-3 px-3 py-2 text-left sm:gap-4 sm:px-4 sm:py-1.5 ${i === cmdSel ? 'bg-brand-700 text-white' : 'text-brand-200 hover:bg-brand-800'}">
         <span class="shrink-0 sm:w-40"><span class="text-brand-500">:</span>${esc(c.name)}</span>
         <span class="min-w-0 truncate font-sans text-[13px] ${i === cmdSel ? 'text-brand-100' : 'text-brand-400'}">${esc(c.desc)}</span>

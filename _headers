@@ -1,0 +1,8 @@
+# Cloudflare: how long browsers may keep files before asking again
+# fonts never change under the same name
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# screenshots: a week (a replaced image with the same name shows up within a week, or rename it)
+/images/*
+  Cache-Control: public, max-age=604800
