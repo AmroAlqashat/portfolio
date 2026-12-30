@@ -218,7 +218,7 @@ export class TermsController {
   },
 
   education: {
-    dates: 'Oct 2023 → Jul 2027',
+    dates: 'Oct 2023 → Sep 2027',
     note: 'expected graduation',
     degree: 'B.S. in Computer Science',
     school: 'Applied Science University, Amman',
